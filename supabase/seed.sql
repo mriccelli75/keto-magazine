@@ -1,6 +1,6 @@
 -- Seed data for local development (supabase db reset). Generated from a Firecrawl test run on 2026-12-09.
 -- External recipes: metadata and link-out only. Summaries are our own words.
--- YouTube sources are added once we have a YouTube Data API key to look up channel IDs.
+-- YouTube channel IDs were looked up with the YouTube Data API on 2026-12-09.
 
 insert into sources (name, kind, base_url, active, do_not_scrape, carbs_are_net) values
   ('Diet Doctor', 'blog', 'https://www.dietdoctor.com', true, false, true),
@@ -112,3 +112,13 @@ insert into recipes (source_id, url, title, slug, summary, image_url, author, me
    'Crunchy taco shells made from baked cheese. Fill them like any taco.',
    'https://i.dietdoctor.com/wp-content/uploads/2016/12/DD-219-2f.jpg?auto=compress%2Cformat&w=1000&h=1000&fit=crop&rect=0,1088,1523,1495', 'Anne Aobadia', array['snack', 'lunch']::meal_type[], 'mexican',
    4.7, 21, 2.0, 15, '2017-03-10T15:22:40+01:00');
+
+-- YouTube channels (PLAN.md §1). Inserted after recipes so the blog-name lookups above
+-- only see blog rows. Headbanger's Kitchen posts its keto recipes on @hkketorecipes;
+-- KetoConnect's channel also posts family vlogs, so fetch-youtube must filter for recipes.
+insert into sources (name, kind, base_url, youtube_channel_id) values
+  ('Headbanger''s Kitchen',   'youtube', 'https://www.youtube.com/@hkketorecipes',        'UCZ9rtgneFVp0wiQWQedaShw'),
+  ('KetoConnect',             'youtube', 'https://www.youtube.com/@ketoconnect',          'UCzRYivTpUQ0r2qPPjfLoQiA'),
+  ('Low Carb Love',           'youtube', 'https://www.youtube.com/@lowcarblove',          'UCFVmPjPhx-XT6-ZVa9Tkuuw'),
+  ('Highfalutin'' Low Carb',  'youtube', 'https://www.youtube.com/@highfalutinlowcarb',   'UCHhMFg6MNHc-VeqRHBghIJA'),
+  ('Victoria''s Keto Kitchen', 'youtube', 'https://www.youtube.com/@victoriasketokitchen', 'UCpbqshaWneV_TMVPVQa6Mpw');
