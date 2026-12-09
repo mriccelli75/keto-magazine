@@ -87,14 +87,14 @@ isOneToOne: false
                   ]
                 },"sources": {
                   Row: {
-                    "active": boolean,"base_url": string,"created_at": string,"do_not_scrape": boolean,"id": string,"kind": string,"name": string,"youtube_channel_id": string | null
+                    "active": boolean,"base_url": string,"carbs_are_net": boolean,"created_at": string,"do_not_scrape": boolean,"id": string,"kind": string,"name": string,"youtube_channel_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"base_url": string,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind": string,"name": string,"youtube_channel_id"?: string | null
+                    "active"?: boolean,"base_url": string,"carbs_are_net"?: boolean,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind": string,"name": string,"youtube_channel_id"?: string | null
                   }
                   Update: {
-                    "active"?: boolean,"base_url"?: string,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind"?: string,"name"?: string,"youtube_channel_id"?: string | null
+                    "active"?: boolean,"base_url"?: string,"carbs_are_net"?: boolean,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind"?: string,"name"?: string,"youtube_channel_id"?: string | null
                   }
                   Relationships: [
                     
