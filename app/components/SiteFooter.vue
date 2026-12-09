@@ -21,6 +21,7 @@ const year = new Date().getFullYear()
           <li><NuxtLink to="/about#sources" class="underline-offset-4 hover:underline">Our sources</NuxtLink></li>
           <li><NuxtLink to="/videos" class="underline-offset-4 hover:underline">Videos</NuxtLink></li>
           <li><NuxtLink to="/articles" class="underline-offset-4 hover:underline">Articles</NuxtLink></li>
+          <li><NuxtLink to="/calculator" class="underline-offset-4 hover:underline">Carb calculator</NuxtLink></li>
         </ul>
       </nav>
 
