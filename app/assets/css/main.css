@@ -1,4 +1,91 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Design tokens (PLAN.md §7.3) are added here in phase 3. */
+/*
+ * Design tokens: "The Market Edition" (PLAN.md §7.3).
+ * Use these utilities (bg-salt, text-iron, text-avocado, bg-yolk, text-chili, border-stone,
+ * font-display, font-serif). Don't add colours inline.
+ * Muted text is text-iron/70 (5.8:1 on Salt), not a new grey.
+ */
+@theme {
+  --color-salt: #fbfbf8;      /* page background, cool white */
+  --color-iron: #1e2321;      /* text, nav */
+  --color-avocado: #3e5b2e;   /* brand, links, section bands */
+  --color-yolk: #f2b33d;      /* the one accent: net-carb badge, featured marker */
+  --color-chili: #c23b2a;     /* sparingly: Takeout, Made Keto */
+  --color-stone: #d9dcd6;     /* dividers, inactive filters, empty image */
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+
+  /* Type scale: the classic 12–72 series from The Elements of Typographic Style. */
+  --text-meta: 0.875rem;      /* 14px: credits, times, ratings */
+  --text-meta--line-height: 1.4;
+  --text-ui: 1rem;            /* 16px: nav, buttons */
+  --text-ui--line-height: 1.4;
+  --text-body: 1.1875rem;     /* 19px: reading text */
+  --text-body--line-height: 1.6;
+  --text-card: 1.3125rem;     /* 21px: recipe card titles */
+  --text-card--line-height: 1.2;
+  --text-h3: 1.5rem;          /* 24px */
+  --text-h3--line-height: 1.2;
+  --text-h2: 2.25rem;         /* 36px */
+  --text-h2--line-height: 1.1;
+  --text-h1: 3rem;            /* 48px */
+  --text-h1--line-height: 1.05;
+  --text-cover: 4.5rem;       /* 72px: cover headline */
+  --text-cover--line-height: 0.95;
+
+  --tracking-display: -0.025em;
+  --container-page: 80rem;    /* 1280px */
+  --container-measure: 68ch;  /* article reading width */
+}
+
+@layer base {
+  html {
+    background-color: var(--color-salt);
+    color: var(--color-iron);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 3px solid var(--color-avocado);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Article and long-form text in Source Serif at reading size. */
+@utility prose-reading {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  max-width: var(--container-measure);
+}

@@ -1,6 +1,13 @@
+<script setup lang="ts">
+useHead({
+  htmlAttrs: { lang: 'en' },
+  titleTemplate: (title) => (title ? `${title} | Keto Mag` : 'Keto Mag'),
+})
+</script>
+
 <template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
+  <NuxtRouteAnnouncer />
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>
