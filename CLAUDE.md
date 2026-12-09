@@ -52,7 +52,7 @@ An editorial, magazine-style website for keto recipes and lifestyle articles. Co
 - Composables in `app/composables/` (`useRecipes`, `useFeatured`, ...). Keep data fetching out of components.
 - Public reads use the anon key and rely on RLS. **The service-role key is only used in `server/` routes and Edge Functions, never in client code.**
 - Never commit `.env`. Keep `.env.example` up to date.
-- Every new table gets RLS enabled in the same migration.
+- Every new table gets RLS enabled and explicit grants in the same migration: `select` to `anon, authenticated` only if the public may read it, and `select, insert, update, delete` to `service_role`. The hosted project grants nothing by default but the local stack grants everything, so a missing grant passes locally and fails in production.
 - Prefer small, focused components. Use Tailwind utility classes, and extract a component rather than a long `@apply`.
 
 ## Workflow
