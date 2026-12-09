@@ -142,7 +142,21 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "scrape_health": {
+                  Row: {
+                    "error_count": number | null,"first_error": string | null,"items_found": number | null,"items_upserted": number | null,"job": string | null,"seconds": number | null,"started_at": string,"status": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "error_count"?: never,"first_error"?: never,"items_found"?: number | null,"items_upserted"?: number | null,"job"?: string | null,"seconds"?: never,"started_at"?: string | null,"status"?: never
+                         }
+                        Update: {
+                           "error_count"?: never,"first_error"?: never,"items_found"?: number | null,"items_upserted"?: number | null,"job"?: string | null,"seconds"?: never,"started_at"?: string | null,"status"?: never
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "claim_blog_source":
