@@ -465,6 +465,14 @@
     // },
   },
 
+  // The scrapers are called by pg_cron, not by signed-in users, so they skip Supabase's JWT
+  // check and require "Authorization: Bearer <CRON_SECRET>" instead (supabase/functions/_shared/auth.ts).
+  "functions": {
+    "scrape-blogs": { "verify_jwt": false },
+    "fetch-youtube": { "verify_jwt": false },
+    "rank-and-feature": { "verify_jwt": false }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

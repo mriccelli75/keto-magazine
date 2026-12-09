@@ -8,7 +8,10 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "gen:types": "supabase gen types typescript --local > types/database.types.ts && cp types/database.types.ts supabase/functions/_shared/database.types.ts",
+    "functions:serve": "supabase functions serve --env-file .env",
+    "functions:check": "cd supabase/functions && deno check */index.ts _shared/*.ts && deno lint && deno test _shared/"
   },
   "dependencies": {
     "@nuxt/fonts": "1.2.2",

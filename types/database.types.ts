@@ -85,16 +85,36 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"sources": {
+                },"scraped_urls": {
                   Row: {
-                    "active": boolean,"base_url": string,"carbs_are_net": boolean,"created_at": string,"do_not_scrape": boolean,"id": string,"kind": string,"name": string,"youtube_channel_id": string | null
+                    "detail": string | null,"last_scraped_at": string,"source_id": string,"status": string,"url": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"base_url": string,"carbs_are_net"?: boolean,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind": string,"name": string,"youtube_channel_id"?: string | null
+                    "detail"?: string | null,"last_scraped_at"?: string,"source_id": string,"status": string,"url": string
                   }
                   Update: {
-                    "active"?: boolean,"base_url"?: string,"carbs_are_net"?: boolean,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind"?: string,"name"?: string,"youtube_channel_id"?: string | null
+                    "detail"?: string | null,"last_scraped_at"?: string,"source_id"?: string,"status"?: string,"url"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "scraped_urls_source_id_fkey"
+      columns: ["source_id"]
+isOneToOne: false
+      referencedRelation: "sources"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sources": {
+                  Row: {
+                    "active": boolean,"base_url": string,"carbs_are_net": boolean,"created_at": string,"do_not_scrape": boolean,"id": string,"kind": string,"last_scraped_at": string | null,"name": string,"youtube_channel_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"base_url": string,"carbs_are_net"?: boolean,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind": string,"last_scraped_at"?: string | null,"name": string,"youtube_channel_id"?: string | null
+                  }
+                  Update: {
+                    "active"?: boolean,"base_url"?: string,"carbs_are_net"?: boolean,"created_at"?: string,"do_not_scrape"?: boolean,"id"?: string,"kind"?: string,"last_scraped_at"?: string | null,"name"?: string,"youtube_channel_id"?: string | null
                   }
                   Relationships: [
                     
@@ -125,7 +145,31 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "claim_blog_source":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "active": boolean,
+"base_url": string,
+"carbs_are_net": boolean,
+"created_at": string,
+"do_not_scrape": boolean,
+"id": string,
+"kind": string,
+"last_scraped_at": string | null,
+"name": string,
+"youtube_channel_id": string | null
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "sources"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"feature_cover":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"rank_content":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           }
           }
           Enums: {
             "cuisine": "chinese"|"italian"|"mexican"|"american"|"mediterranean"|"asian"|"other","meal_type": "breakfast"|"lunch"|"snack"|"dinner"|"dessert"

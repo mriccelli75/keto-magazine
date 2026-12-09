@@ -173,17 +173,7 @@ insert into videos (source_id, youtube_id, title, thumbnail_url, channel_title, 
    'Ooey-gooey Keto Cinnamon Rolls! NO MOZERELLA! NO LIQUID EGG WHITES! NO VITAL WHEAT GLUTEN!',
    'https://i.ytimg.com/vi/UgmE2zs4nM4/maxresdefault.jpg', 'Victoria''s Keto Kitchen', array['breakfast', 'dessert']::meal_type[], 'other', 134581, 6916, '2022-09-02T18:00:22Z');
 
--- Scores, computed the way rank-and-feature will (PLAN.md §5), minus the freshness bonus.
--- Recipes: Bayesian average with m = 50 and C = mean rating, so 5.0 from 2 reviews doesn't beat
--- 4.6 from 743. Unrated recipes get C. +0.1 for Chinese, Italian and Mexican (editorial priority).
-with c as (select avg(rating) as mean from recipes where rating is not null)
-update recipes r set score = round(
-  (r.review_count / (r.review_count + 50.0)) * coalesce(r.rating, c.mean)
-  + (50.0 / (r.review_count + 50.0)) * c.mean
-  + case when r.cuisine in ('chinese', 'italian', 'mexican') then 0.1 else 0 end, 4)
-from c;
-
--- Videos: log10(views) + 2 * (likes / views), plus the same cuisine boost.
-update videos set score = round((
-  log(greatest(view_count, 1)) + 2 * coalesce(like_count, 0)::numeric / greatest(view_count, 1)
-  + case when cuisine in ('chinese', 'italian', 'mexican') then 0.1 else 0 end)::numeric, 4);
+-- Scores and today's cover, computed the same way the daily rank-and-feature job does
+-- (see rank_content() and feature_cover() in the scraper_pipeline migration).
+select public.rank_content();
+select public.feature_cover();

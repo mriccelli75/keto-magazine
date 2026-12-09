@@ -15,8 +15,9 @@ An editorial, magazine-style website for keto recipes and lifestyle articles. Co
 - `supabase migration new <name>`: every schema change is a migration, never edit the remote DB by hand
 - `supabase db reset`: rebuild the local DB from migrations and seed
 - `supabase db push`: apply migrations to the remote project. **Ask me before running this.**
-- `supabase gen types typescript --local > types/database.types.ts`: run after every migration
-- `supabase functions serve`: test Edge Functions locally
+- `pnpm gen:types`: run after every migration. Writes `types/database.types.ts` and the copy Edge Functions import from `supabase/functions/_shared/`
+- `pnpm functions:serve`: run the Edge Functions locally (reads `.env`). Call them with `curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://127.0.0.1:54321/functions/v1/<name>`
+- `pnpm functions:check`: type-check, lint and test the Edge Functions (needs Deno: `brew install deno`)
 
 ## Taste: what I like
 - **Modern, clean websites.** Lots of white space, strong photography, confident type, clear hierarchy. It should feel like a good food magazine, not a blog template.
