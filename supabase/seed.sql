@@ -122,3 +122,68 @@ insert into sources (name, kind, base_url, youtube_channel_id) values
   ('Low Carb Love',           'youtube', 'https://www.youtube.com/@lowcarblove',          'UCFVmPjPhx-XT6-ZVa9Tkuuw'),
   ('Highfalutin'' Low Carb',  'youtube', 'https://www.youtube.com/@highfalutinlowcarb',   'UCHhMFg6MNHc-VeqRHBghIJA'),
   ('Victoria''s Keto Kitchen', 'youtube', 'https://www.youtube.com/@victoriasketokitchen', 'UCpbqshaWneV_TMVPVQa6Mpw');
+
+-- Videos: 15 recipe videos picked from the seeded channels. Metadata from the YouTube Data API
+-- (2026-12-09); shown with the official embed. Views and likes are refreshed by fetch-youtube.
+insert into videos (source_id, youtube_id, title, thumbnail_url, channel_title, meal_types, cuisine,
+                    view_count, like_count, published_at) values
+  ((select id from sources where name = 'Headbanger''s Kitchen' and kind = 'youtube'), 'G63FPzpERzs',
+   'Keto Pizza (Fathead Crust) | Keto Recipes | Headbanger''s Kitchen',
+   'https://i.ytimg.com/vi/G63FPzpERzs/maxresdefault.jpg', 'HK’s Keto & Low Carb Recipes', array['dinner']::meal_type[], 'italian', 603237, 17875, '2017-02-25T18:00:37Z'),
+  ((select id from sources where name = 'Headbanger''s Kitchen' and kind = 'youtube'), 'zojDqERDMwU',
+   '5 Ingredient Keto Chicken Alfredo | Easy Chicken Alfredo | Keto Recipes',
+   'https://i.ytimg.com/vi/zojDqERDMwU/maxresdefault.jpg', 'HK’s Keto & Low Carb Recipes', array['dinner']::meal_type[], 'italian', 319441, 9464, '2020-05-12T18:00:11Z'),
+  ((select id from sources where name = 'Headbanger''s Kitchen' and kind = 'youtube'), 'kFNoy5Xyxf4',
+   'Keto Tortillas & Keto Nachos | Keto Recipes | Headbanger''s Kitchen',
+   'https://i.ytimg.com/vi/kFNoy5Xyxf4/maxresdefault.jpg', 'HK’s Keto & Low Carb Recipes', array['snack']::meal_type[], 'mexican', 148974, 3905, '2017-05-05T17:41:43Z'),
+  ((select id from sources where name = 'KetoConnect' and kind = 'youtube'), 'a9oe6SYpJ60',
+   'Cheesy Keto Enchiladas Recipe | Low Carb Mexican Food',
+   'https://i.ytimg.com/vi/a9oe6SYpJ60/maxresdefault.jpg', 'Keto Connect', array['dinner']::meal_type[], 'mexican', 265718, 9667, '2018-06-10T15:00:02Z'),
+  ((select id from sources where name = 'KetoConnect' and kind = 'youtube'), 'cBEa7YghGw8',
+   'How to Make Keto Pizza - Cauliflower vs Fathead Crust-Off!!!',
+   'https://i.ytimg.com/vi/cBEa7YghGw8/maxresdefault.jpg', 'Keto Connect', array['dinner']::meal_type[], 'italian', 1005885, 20283, '2016-10-07T18:00:03Z'),
+  ((select id from sources where name = 'KetoConnect' and kind = 'youtube'), 'n5wFAXZL_5w',
+   'Low Carb Pizza!  Deep Dish | Classic Chicago Style Keto Pizza',
+   'https://i.ytimg.com/vi/n5wFAXZL_5w/hqdefault.jpg', 'Keto Connect', array['dinner']::meal_type[], 'italian', 288704, 7863, '2017-02-11T15:30:01Z'),
+  ((select id from sources where name = 'Low Carb Love' and kind = 'youtube'), '-us5b9pJAA8',
+   'KETO ORANGE CHICKEN! How to Make Keto Chinese Food Recipe',
+   'https://i.ytimg.com/vi/-us5b9pJAA8/maxresdefault.jpg', 'Low Carb Love', array['dinner']::meal_type[], 'chinese', 75153, 3651, '2021-11-10T01:09:06Z'),
+  ((select id from sources where name = 'Low Carb Love' and kind = 'youtube'), 'McHAk8nvLVg',
+   'Panda Express Chow Mein I Keto I High Protein',
+   'https://i.ytimg.com/vi/McHAk8nvLVg/maxresdefault.jpg', 'Low Carb Love', array['lunch', 'dinner']::meal_type[], 'chinese', 37175, 2448, '2024-09-06T00:00:19Z'),
+  ((select id from sources where name = 'Low Carb Love' and kind = 'youtube'), 'eXvV91tq3vc',
+   'ZERO CARB CRUST PIZZA! How to Make Keto Meat Lovers Pizza Recipe',
+   'https://i.ytimg.com/vi/eXvV91tq3vc/maxresdefault.jpg', 'Low Carb Love', array['dinner']::meal_type[], 'italian', 2184680, 71571, '2021-02-17T00:55:05Z'),
+  ((select id from sources where name = 'Highfalutin'' Low Carb' and kind = 'youtube'), 'DiZdum1FKlM',
+   'Low Carb TORTILLA Battle - The BEST Keto Tortilla Recipe!',
+   'https://i.ytimg.com/vi/DiZdum1FKlM/maxresdefault.jpg', 'Highfalutin'' Low Carb', array['lunch']::meal_type[], 'mexican', 183541, 6927, '2021-07-26T18:29:05Z'),
+  ((select id from sources where name = 'Highfalutin'' Low Carb' and kind = 'youtube'), 'C2YMY8hKgPY',
+   'Low Carb TACO PIE Battle - The BEST Keto Taco Pie Recipe!',
+   'https://i.ytimg.com/vi/C2YMY8hKgPY/maxresdefault.jpg', 'Highfalutin'' Low Carb', array['dinner']::meal_type[], 'mexican', 146079, 7482, '2022-03-31T21:15:10Z'),
+  ((select id from sources where name = 'Highfalutin'' Low Carb' and kind = 'youtube'), 'U9uqgnb0Tfs',
+   'EASY LOW CARB PIZZA! - Fast Keto Pizza Recipe + Staycation Vacation',
+   'https://i.ytimg.com/vi/U9uqgnb0Tfs/maxresdefault.jpg', 'Highfalutin'' Low Carb', array['dinner']::meal_type[], 'italian', 277694, 11818, '2017-05-21T14:03:36Z'),
+  ((select id from sources where name = 'Victoria''s Keto Kitchen' and kind = 'youtube'), 'f58yGY3_Y70',
+   'Keto Pizza! "Fluffy & Thin crust!" GLUTEN free & VERY Low carbs!',
+   'https://i.ytimg.com/vi/f58yGY3_Y70/maxresdefault.jpg', 'Victoria''s Keto Kitchen', array['dinner']::meal_type[], 'italian', 145576, 5708, '2023-08-25T20:00:13Z'),
+  ((select id from sources where name = 'Victoria''s Keto Kitchen' and kind = 'youtube'), 'YKLYHlqyCkU',
+   'Keto Corn Tortilla''s & Corn Tortilla Chips! Gluten Free!',
+   'https://i.ytimg.com/vi/YKLYHlqyCkU/maxresdefault.jpg', 'Victoria''s Keto Kitchen', array['snack']::meal_type[], 'mexican', 32068, 1768, '2023-01-13T17:00:20Z'),
+  ((select id from sources where name = 'Victoria''s Keto Kitchen' and kind = 'youtube'), 'UgmE2zs4nM4',
+   'Ooey-gooey Keto Cinnamon Rolls! NO MOZERELLA! NO LIQUID EGG WHITES! NO VITAL WHEAT GLUTEN!',
+   'https://i.ytimg.com/vi/UgmE2zs4nM4/maxresdefault.jpg', 'Victoria''s Keto Kitchen', array['breakfast', 'dessert']::meal_type[], 'other', 134581, 6916, '2022-09-02T18:00:22Z');
+
+-- Scores, computed the way rank-and-feature will (PLAN.md §5), minus the freshness bonus.
+-- Recipes: Bayesian average with m = 50 and C = mean rating, so 5.0 from 2 reviews doesn't beat
+-- 4.6 from 743. Unrated recipes get C. +0.1 for Chinese, Italian and Mexican (editorial priority).
+with c as (select avg(rating) as mean from recipes where rating is not null)
+update recipes r set score = round(
+  (r.review_count / (r.review_count + 50.0)) * coalesce(r.rating, c.mean)
+  + (50.0 / (r.review_count + 50.0)) * c.mean
+  + case when r.cuisine in ('chinese', 'italian', 'mexican') then 0.1 else 0 end, 4)
+from c;
+
+-- Videos: log10(views) + 2 * (likes / views), plus the same cuisine boost.
+update videos set score = round((
+  log(greatest(view_count, 1)) + 2 * coalesce(like_count, 0)::numeric / greatest(view_count, 1)
+  + case when cuisine in ('chinese', 'italian', 'mexican') then 0.1 else 0 end)::numeric, 4);

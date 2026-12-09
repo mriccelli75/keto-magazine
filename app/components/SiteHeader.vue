@@ -1,10 +1,17 @@
 <script setup lang="ts">
+const route = useRoute()
+
 const links = [
-  { to: '/recipes', label: 'Recipes' },
-  { to: '/takeout', label: 'Takeout' },
-  { to: '/videos', label: 'Videos' },
-  { to: '/articles', label: 'Articles' },
+  { to: '/recipes', label: 'Recipes', section: ['/recipes'] },
+  { to: '/takeout', label: 'Takeout', section: ['/takeout', '/cuisine'] },
+  { to: '/videos', label: 'Videos', section: ['/videos'] },
+  { to: '/articles', label: 'Articles', section: ['/articles'] },
 ]
+
+/** Underline the section you're in, not only the exact page. */
+function inSection(prefixes: string[]) {
+  return prefixes.some(p => route.path === p || route.path.startsWith(`${p}/`))
+}
 </script>
 
 <template>
@@ -18,7 +25,8 @@ const links = [
         <li v-for="link in links" :key="link.to">
           <NuxtLink
             :to="link.to"
-            class="block px-2 py-2 text-ui font-semibold decoration-avocado decoration-[3px] underline-offset-[6px] hover:underline aria-[current=page]:underline"
+            class="block px-2 py-2 text-ui font-semibold decoration-avocado decoration-[3px] underline-offset-[6px] hover:underline"
+            :class="{ underline: inSection(link.section) }"
           >
             {{ link.label }}
           </NuxtLink>

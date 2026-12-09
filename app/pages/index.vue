@@ -1,15 +1,101 @@
 <script setup lang="ts">
-// Temporary home page until the cover is built in phase 4.
-const { data: recipes } = await useRecipeList({ limit: 12 })
+const [{ data: cover }, { data: videos }, { data: articles }] = await Promise.all([
+  useCover(),
+  useVideos({ limit: 8 }),
+  useArticles(4),
+])
+
+const story = computed(() => cover.value?.story ?? null)
+const takeoutPicks = computed(() => cover.value?.takeout ?? [])
+
+useSeoMeta({
+  title: '',
+  description: 'The best-rated keto recipes on the web, picked daily, with net carbs up front. Plus Takeout, Made Keto: Chinese, Italian and Mexican favourites.',
+})
 </script>
 
 <template>
   <div>
-    <h1 class="text-h1 font-extrabold">Top-rated keto recipes</h1>
-    <ul class="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-4">
-      <li v-for="(r, i) in recipes" :key="r.id">
-        <RecipeCard :recipe="r" :eager="i < 4" />
-      </li>
-    </ul>
+    <!-- Cover story and today's picks -->
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-14">
+      <article v-if="story" class="group relative flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden bg-stone">
+          <img
+            v-if="story.image_url"
+            :src="story.image_url"
+            alt=""
+            width="1200"
+            height="900"
+            fetchpriority="high"
+            referrerpolicy="no-referrer"
+            class="size-full object-cover"
+          >
+        </div>
+        <NetCarbBadge :grams="story.net_carbs_g" size="lg" class="relative -mt-14 self-start" />
+        <h1 class="animate-cover-in mt-5 text-[2.75rem] leading-[0.98] font-extrabold tracking-[-0.035em] sm:text-[3.75rem] xl:text-cover">
+          <NuxtLink :to="`/recipes/r/${story.slug}`" class="decoration-avocado decoration-4 underline-offset-8 group-hover:underline after:absolute after:inset-0">
+            {{ story.title }}
+          </NuxtLink>
+        </h1>
+        <p v-if="story.summary" class="mt-5 max-w-2xl font-serif text-body">{{ story.summary }}</p>
+        <p v-if="story.source" class="mt-4 text-meta text-iron/70">From {{ story.source.name }}</p>
+      </article>
+
+      <MealPicks v-if="cover?.picks.length" :picks="cover.picks" class="lg:pt-2" />
+    </div>
+
+    <!-- Takeout, made keto: full-bleed Chili band -->
+    <section v-if="takeoutPicks.length" aria-labelledby="takeout-heading" class="full-bleed mt-24 bg-chili text-salt">
+      <div class="mx-auto max-w-page px-5 py-14 sm:px-8 sm:py-16">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="takeout-heading" class="text-[2.25rem] leading-none font-extrabold sm:text-h1">Takeout, made keto</h2>
+          <NuxtLink to="/takeout" class="font-semibold underline underline-offset-4">See all takeout recipes</NuxtLink>
+        </div>
+        <ul class="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-3">
+          <li v-for="t in takeoutPicks" :key="t.cuisine">
+            <p class="mb-3 font-display text-h3 font-bold">{{ cuisineByValue(t.cuisine)!.label }}</p>
+            <RecipeCard :recipe="t.recipe" tone="inverse" />
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Video rail -->
+    <section v-if="videos?.length" aria-labelledby="watch-heading" class="mt-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="watch-heading" class="text-h2 font-bold">Watch</h2>
+        <NuxtLink to="/videos" class="font-semibold text-avocado underline underline-offset-4">See all videos</NuxtLink>
+      </div>
+      <ul class="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-6 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:scroll-px-8 sm:px-8">
+        <li v-for="v in videos" :key="v.id" class="w-72 shrink-0 snap-start sm:w-80">
+          <VideoCard :video="v" />
+        </li>
+      </ul>
+    </section>
+
+    <!-- Our articles, when there are any -->
+    <section v-if="articles?.length" aria-labelledby="reads-heading" class="mt-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="reads-heading" class="text-h2 font-bold">From Keto Mag</h2>
+        <NuxtLink to="/articles" class="font-semibold text-avocado underline underline-offset-4">See all articles</NuxtLink>
+      </div>
+      <ul class="mt-8 grid gap-10 md:grid-cols-2">
+        <li v-for="a in articles" :key="a.id" class="group relative">
+          <h3 class="text-h3 font-bold">
+            <NuxtLink :to="`/articles/${a.slug}`" class="decoration-avocado decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">{{ a.title }}</NuxtLink>
+          </h3>
+          <p v-if="a.dek" class="mt-2 font-serif">{{ a.dek }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- More recipes -->
+    <section v-if="cover?.more.length" aria-labelledby="more-heading" class="mt-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="more-heading" class="text-h2 font-bold">More top-rated recipes</h2>
+        <NuxtLink to="/recipes" class="font-semibold text-avocado underline underline-offset-4">See all recipes</NuxtLink>
+      </div>
+      <RecipeGrid :recipes="cover.more" :eager="0" class="mt-10" />
+    </section>
   </div>
 </template>
