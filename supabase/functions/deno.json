@@ -1,0 +1,9 @@
+{
+  "nodeModulesDir": "none",
+  "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true },
+  "lint": { "rules": { "tags": ["recommended"] } },
+  "tasks": {
+    "test": "deno test _shared/",
+    "check": "deno check */index.ts _shared/*.ts"
+  }
+}

@@ -89,3 +89,31 @@
   line-height: var(--text-body--line-height);
   max-width: var(--container-measure);
 }
+
+/* Edge-to-edge band inside the page container (Takeout column). Pair with an inner .mx-auto max-w-page. */
+@utility full-bleed {
+  margin-inline: calc(50% - 50vw);
+}
+
+@layer base {
+  /* full-bleed uses 50vw, which includes the scrollbar; clip the sliver it can overhang. */
+  body {
+    overflow-x: clip;
+  }
+}
+
+/*
+ * The one load animation: the cover headline settles into place. Movement only, no fade, so the
+ * headline is visible from the first frame (it's the page's largest element, so hiding it would
+ * delay Largest Contentful Paint). Disabled under reduced motion (rule above).
+ */
+@keyframes cover-in {
+  from {
+    transform: translateY(0.18em);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility animate-cover-in {
+  animation: cover-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
