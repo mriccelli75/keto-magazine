@@ -47,11 +47,14 @@ interface DetailFood {
   householdServingFullText?: string
 }
 
-async function fdc<T>(path: string, query: Record<string, string | number> = {}): Promise<T> {
+/** GET for a food, POST with a JSON body for searches (data type names like "Survey (FNDDS)"
+ *  in a query string are rejected by FDC's front-end server some of the time). */
+async function fdc<T>(path: string, body?: Record<string, unknown>): Promise<T> {
   const key = useRuntimeConfig().fdcApiKey || 'DEMO_KEY'
   try {
     return await $fetch<T>(`${API}${path}`, {
-      query,
+      method: body ? 'POST' : 'GET',
+      body,
       headers: { 'X-Api-Key': key },
       timeout: 10_000,
       retry: 0,
@@ -80,11 +83,11 @@ function brandOf(f: { brandName?: string, brandOwner?: string }): string | null 
 
 /** Basic foods first, then branded products, as two short lists. */
 export async function searchFoods(q: string): Promise<{ basic: FoodHit[], branded: FoodHit[] }> {
-  const run = (dataType: string, pageSize: number) =>
+  const run = (dataType: string[], pageSize: number) =>
     fdc<{ foods?: SearchFood[] }>('/foods/search', { query: q, dataType, pageSize })
   const [basic, branded] = await Promise.all([
-    run('Foundation,SR Legacy,Survey (FNDDS)', 8),
-    run('Branded', 7),
+    run(['Foundation', 'SR Legacy', 'Survey (FNDDS)'], 8),
+    run(['Branded'], 7),
   ])
   const hit = (f: SearchFood): FoodHit => ({
     fdcId: f.fdcId, name: tidyName(f.description), brand: brandOf(f), branded: f.dataType === 'Branded',
