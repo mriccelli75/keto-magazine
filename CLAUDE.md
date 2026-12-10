@@ -17,6 +17,7 @@ An editorial, magazine-style website for keto recipes and lifestyle articles. Co
 - `supabase db push`: apply migrations to the remote project. **Ask me before running this.**
 - `pnpm gen:types`: run after every migration. Writes `types/database.types.ts` and the copy Edge Functions import from `supabase/functions/_shared/`
 - `pnpm functions:serve`: run the Edge Functions locally (reads `.env`). Call them with `curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://127.0.0.1:54321/functions/v1/<name>`
+- `pnpm test`: unit tests for the shared calculator maths and share links (`tests/`)
 - `pnpm functions:check`: type-check, lint and test the Edge Functions (needs Deno: `brew install deno`)
 
 ## Taste: what I like
@@ -53,6 +54,7 @@ An editorial, magazine-style website for keto recipes and lifestyle articles. Co
 - Composables in `app/composables/` (`useRecipes`, `useFeatured`, ...). Keep data fetching out of components.
 - Public reads use the anon key and rely on RLS. **The service-role key is only used in `server/` routes and Edge Functions, never in client code.**
 - Never commit `.env`. Keep `.env.example` up to date.
+- The carb calculator calls USDA FoodData Central only through `server/api/foods/*` with `NUXT_FDC_API_KEY` (server-only runtime config). Never call FDC from the browser.
 - Every new table gets RLS enabled and explicit grants in the same migration: `select` to `anon, authenticated` only if the public may read it, and `select, insert, update, delete` to `service_role`. The hosted project grants nothing by default but the local stack grants everything, so a missing grant passes locally and fails in production.
 - Prefer small, focused components. Use Tailwind utility classes, and extract a component rather than a long `@apply`.
 

@@ -6,6 +6,7 @@ const links = [
   { to: '/takeout', label: 'Takeout', section: ['/takeout', '/cuisine'] },
   { to: '/videos', label: 'Videos', section: ['/videos'] },
   { to: '/articles', label: 'Articles', section: ['/articles'] },
+  { to: '/calculator', label: 'Calculator', section: ['/calculator'] },
 ]
 
 /** Underline the section you're in, not only the exact page. */
