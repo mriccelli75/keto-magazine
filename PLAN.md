@@ -439,7 +439,16 @@ pnpm i -g vercel
 ```bash
 vercel link
 ```
-Add `SUPABASE_URL`, `SUPABASE_KEY` and `SUPABASE_SERVICE_KEY` in the Vercel project settings for Production and Preview. Pushing to `main` deploys to production, and PRs get preview URLs.
+Add these in the Vercel project settings for Production and Preview:
+
+| Variable | Value |
+|---|---|
+| `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `SUPABASE_KEY` | the public anon (publishable) key |
+| `NUXT_FDC_API_KEY` | the USDA FoodData Central key (server-only) |
+| `NUXT_PUBLIC_SITE_URL` | the domain, once it is connected (optional before that) |
+
+The site itself never uses the service-role key, so it is not set in Vercel; it stays with the Edge Functions. Pushing to `main` deploys to production, and PRs get preview URLs.
 
 ---
 
