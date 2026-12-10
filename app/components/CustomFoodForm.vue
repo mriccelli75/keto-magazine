@@ -49,7 +49,7 @@ function submit() {
 <template>
   <form class="mt-4 border-l-4 border-avocado bg-stone/25 p-4 sm:p-5" novalidate @submit.prevent="submit">
     <p class="font-display text-[1.125rem] font-bold">Add your own food</p>
-    <p class="mt-1 font-serif text-[1rem] leading-snug text-iron/80">Copy the numbers for one serving from the nutrition label.</p>
+    <p class="mt-1 font-sans text-[1rem] leading-snug text-iron/80">Copy the numbers for one serving from the nutrition label.</p>
 
     <div class="mt-4 grid gap-4 sm:grid-cols-[1fr_8rem]">
       <div>

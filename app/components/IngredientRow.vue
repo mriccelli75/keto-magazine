@@ -105,7 +105,7 @@ const net = computed(() => (props.nutrients ? formatGrams(netCarbs(props.nutrien
       <span v-else class="text-ui">{{ amount === 1 ? 'serving' : 'servings' }}</span>
     </div>
 
-    <p class="self-center text-right font-display text-[1.125rem] font-bold tabular-nums sm:self-start sm:pt-1.5">
+    <p class="self-center text-right font-sans text-[1.125rem] font-bold tabular-nums sm:self-start sm:pt-1.5">
       <template v-if="net !== null">{{ net }} g<span class="block text-meta font-semibold text-iron/70">net carbs</span></template>
       <span v-else class="text-iron/70">–</span>
     </p>

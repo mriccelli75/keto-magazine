@@ -27,7 +27,7 @@ const sizes = {
     :class="[sizes[size].box, display ? 'bg-yolk' : 'bg-stone']"
   >
     <span class="sr-only">{{ display ? `${display} grams net carbs` : 'Net carbs not listed' }}</span>
-    <span aria-hidden="true" class="font-display font-extrabold leading-none tracking-[-0.04em] tabular-nums" :class="sizes[size].num">{{ display ? `${display}g` : '–' }}</span>
+    <span aria-hidden="true" class="font-sans font-extrabold leading-none tracking-[-0.04em] tabular-nums" :class="sizes[size].num">{{ display ? `${display}g` : '–' }}</span>
     <span v-if="size !== 'sm'" aria-hidden="true" class="mt-1 font-sans font-semibold leading-none" :class="sizes[size].label">net carbs</span>
   </div>
 </template>

@@ -56,7 +56,7 @@ function startOver() {
     <div class="mt-2" aria-live="polite">
       <NetCarbBadge :grams="netEach" size="lg" />
     </div>
-    <p v-if="empty" class="mt-3 font-serif text-[1rem] leading-snug text-iron/80">Search for a food to start your meal.</p>
+    <p v-if="empty" class="mt-3 font-sans text-[1rem] leading-snug text-iron/80">Search for a food to start your meal.</p>
     <p v-else-if="b.loading.value" class="mt-3 text-meta text-iron/70">Loading nutrition details…</p>
 
     <table class="mt-6 w-full text-left tabular-nums">

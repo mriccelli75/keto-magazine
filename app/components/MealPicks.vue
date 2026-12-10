@@ -24,7 +24,7 @@ defineProps<{
                 {{ mealByValue(p.meal).label }}
               </NuxtLink>
             </p>
-            <h3 class="mt-1 text-[1.125rem] leading-snug font-bold">
+            <h3 class="mt-1 text-[1rem] leading-snug font-bold sm:text-[1.125rem]">
               <NuxtLink :to="`/recipes/r/${p.recipe.slug}`" class="decoration-avocado decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">
                 {{ p.recipe.title }}
               </NuxtLink>

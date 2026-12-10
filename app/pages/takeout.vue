@@ -12,8 +12,8 @@ useSeoMeta({
     <!-- Full-bleed Chili band: the column's one colour. -->
     <div class="full-bleed bg-chili text-salt">
       <div class="mx-auto max-w-page px-5 py-14 sm:px-8 sm:py-20">
-        <h1 class="max-w-4xl text-[2.75rem] leading-[0.98] font-extrabold sm:text-cover">Takeout, made keto</h1>
-        <p class="mt-5 max-w-2xl font-serif text-body">
+        <h1 class="max-w-4xl text-[2.5rem] leading-[1.05] font-extrabold sm:text-cover">Takeout, made keto</h1>
+        <p class="mt-5 max-w-2xl font-sans text-body">
           Fried rice, orange chicken, pizza, alfredo, enchiladas and burrito bowls, rebuilt with a fraction of the carbs.
         </p>
       </div>

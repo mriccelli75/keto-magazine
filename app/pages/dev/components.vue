@@ -66,7 +66,7 @@ const edgeCases = computed<{ label: string, recipe: RecipeCardData }[]>(() => {
 
     <section aria-labelledby="type">
       <h2 id="type" class="text-h2 font-bold">Type</h2>
-      <p class="mt-3 text-iron/70">Bricolage Grotesque for display and interface. Source Serif 4 for reading.</p>
+      <p class="mt-3 text-iron/70">Merriweather for headings. Bricolage Grotesque for reading, interface and the net-carb numerals.</p>
       <dl class="mt-8 divide-y divide-stone">
         <div v-for="t in scale" :key="t.name" class="grid gap-2 py-6 md:grid-cols-[8rem_1fr]">
           <dt class="text-meta text-iron/70"><code>text-{{ t.name === 'body' ? 'body' : t.name }}</code></dt>

@@ -69,7 +69,7 @@ useSeoMeta({
       </aside>
     </div>
 
-    <div class="mt-16 max-w-2xl space-y-3 border-t border-stone pt-6 font-serif text-[1rem] leading-relaxed text-iron/80">
+    <div class="mt-16 max-w-2xl space-y-3 border-t border-stone pt-6 font-sans text-[1rem] leading-relaxed text-iron/80">
       <p>Net carbs are total carbs minus fibre and sugar alcohols. The numbers are estimates: real foods vary, so check labels for anything you eat often.</p>
       <p>
         Nutrition data:

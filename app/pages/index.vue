@@ -32,12 +32,12 @@ useSeoMeta({
           >
         </div>
         <NetCarbBadge :grams="story.net_carbs_g" size="lg" class="relative -mt-14 self-start" />
-        <h1 class="animate-cover-in mt-5 text-[2.75rem] leading-[0.98] font-extrabold tracking-[-0.035em] sm:text-[3.75rem] xl:text-cover">
+        <h1 class="animate-cover-in mt-5 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.015em] sm:text-[3.75rem] xl:text-cover">
           <NuxtLink :to="`/recipes/r/${story.slug}`" class="decoration-avocado decoration-4 underline-offset-8 group-hover:underline after:absolute after:inset-0">
             {{ story.title }}
           </NuxtLink>
         </h1>
-        <p v-if="story.summary" class="mt-5 max-w-2xl font-serif text-body">{{ story.summary }}</p>
+        <p v-if="story.summary" class="mt-5 max-w-2xl font-sans text-body">{{ story.summary }}</p>
         <p v-if="story.source" class="mt-4 text-meta text-iron/70">From {{ story.source.name }}</p>
       </article>
 
@@ -84,7 +84,7 @@ useSeoMeta({
           <h3 class="text-h3 font-bold">
             <NuxtLink :to="`/articles/${a.slug}`" class="decoration-avocado decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">{{ a.title }}</NuxtLink>
           </h3>
-          <p v-if="a.dek" class="mt-2 font-serif">{{ a.dek }}</p>
+          <p v-if="a.dek" class="mt-2 font-sans">{{ a.dek }}</p>
         </li>
       </ul>
     </section>
