@@ -446,9 +446,10 @@ Add these in the Vercel project settings for Production and Preview:
 | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
 | `SUPABASE_KEY` | the public anon (publishable) key |
 | `NUXT_FDC_API_KEY` | the USDA FoodData Central key (server-only) |
+| `SUPABASE_SECRET_KEY` | the secret (service-role) key, server-only: the admin routes write with it |
 | `NUXT_PUBLIC_SITE_URL` | the domain, once it is connected (optional before that) |
 
-The site itself never uses the service-role key, so it is not set in Vercel; it stays with the Edge Functions. Pushing to `main` deploys to production, and PRs get preview URLs.
+Only `server/api/admin/*` uses the secret key, after checking you're in the `admins` table. Pushing to `main` deploys to production, and PRs get preview URLs.
 
 ---
 

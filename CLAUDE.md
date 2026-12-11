@@ -54,6 +54,8 @@ An editorial, magazine-style website for keto recipes and lifestyle articles. Co
 - Composables in `app/composables/` (`useRecipes`, `useFeatured`, ...). Keep data fetching out of components.
 - Public reads use the anon key and rely on RLS. **The service-role key is only used in `server/` routes and Edge Functions, never in client code.**
 - Never commit `.env`. Keep `.env.example` up to date.
+- Admin writes go only through `server/api/admin/*`, and every route calls `requireAdmin(event)` first (`server/utils/admin.ts`). Validate input with `shared/utils/admin.ts`. Admin pages use `layout: 'admin'` and `middleware: 'admin'` and are client-rendered (`ssr: false`).
+- Admins are rows in the `admins` table. New signups are off: create the user in Supabase Auth, then `insert into admins (user_id) select id from auth.users where email = '...'`.
 - The carb calculator calls USDA FoodData Central only through `server/api/foods/*` with `NUXT_FDC_API_KEY` (server-only runtime config). Never call FDC from the browser.
 - Every new table gets RLS enabled and explicit grants in the same migration: `select` to `anon, authenticated` only if the public may read it, and `select, insert, update, delete` to `service_role`. The hosted project grants nothing by default but the local stack grants everything, so a missing grant passes locally and fails in production.
 - Prefer small, focused components. Use Tailwind utility classes, and extract a component rather than a long `@apply`.
