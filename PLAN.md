@@ -383,9 +383,9 @@ Store the key in **Supabase Vault**, not inline. Schedule `fetch-youtube` at 6:1
 | Stone | `#D9DCD6` | Dividers, inactive filters |
 
 **Type:**
-- Display: **Bricolage Grotesque** (variable width and weight). Huge, tight-tracked headlines, set condensed on the cover.
-- Reading: **Source Serif 4** at 19–20px / 1.6 line-height, with measure capped at about 68 characters for articles.
-- UI and meta: Bricolage at small sizes. One family pair, nothing else.
+- Headings: **Merriweather** (variable weight), for every heading and the wordmark. Lightly tracked; extra-bold for the cover and page titles.
+- Reading, UI and meta: **Bricolage Grotesque**. Paragraphs at 19px / 1.55 line-height, with measure capped at about 68 characters for articles. The net-carb numerals stay in Bricolage.
+- One family pair, nothing else.
 
 **The one bold thing:** the **net-carb number** is the signature element. Every recipe shows it as a large Yolk numeral ("4g") overlapping the corner of the photo. It's the number keto readers actually look for, so the most characteristic piece of data becomes the visual identity. Everything else stays quiet.
 

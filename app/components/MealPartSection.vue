@@ -52,7 +52,7 @@ const itemKey = (item: Ingredient, i: number) => (item.kind === 'fdc' ? `${i}-${
           type="text"
           maxlength="40"
           :placeholder="`Part ${index + 1}, e.g. Crust`"
-          class="w-full border-b border-dashed border-iron/40 bg-transparent pb-1 font-display text-h3 font-extrabold tracking-[-0.025em] placeholder:font-bold placeholder:text-iron/45 hover:border-iron focus:border-solid"
+          class="w-full border-b border-dashed border-iron/40 bg-transparent pb-1 font-display text-h3 font-extrabold tracking-[-0.01em] placeholder:font-bold placeholder:text-iron/45 hover:border-iron focus:border-solid"
         >
       </div>
       <button
@@ -80,7 +80,7 @@ const itemKey = (item: Ingredient, i: number) => (item.kind === 'fdc' ? `${i}-${
       />
     </ul>
 
-    <p v-if="part.items.length && subtotal" class="flex justify-between gap-4 py-3 font-display text-ui font-bold tabular-nums">
+    <p v-if="part.items.length && subtotal" class="flex justify-between gap-4 py-3 font-sans text-ui font-bold tabular-nums">
       <span>{{ title }}</span>
       <span>{{ formatGrams(netCarbs(subtotal)) }} g net carbs</span>
     </p>

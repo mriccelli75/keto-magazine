@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     families: [
       // Variable fonts: one file covers the whole weight range.
       { name: 'Bricolage Grotesque', provider: 'google', weights: ['200 800'] },
-      { name: 'Source Serif 4', provider: 'google', weights: ['400 700'], styles: ['normal', 'italic'] },
+      { name: 'Merriweather', provider: 'google', weights: ['300 900'] },
     ],
   },
   // ISR on Vercel: pages are cached and refreshed in the background, so they stay fast

@@ -4,7 +4,9 @@
 /*
  * Design tokens: "The Market Edition" (PLAN.md §7.3).
  * Use these utilities (bg-salt, text-iron, text-avocado, bg-yolk, text-chili, border-stone,
- * font-display, font-serif). Don't add colours inline.
+ * font-display, font-sans). Don't add colours inline.
+ * Type: Merriweather for headings (font-display), Bricolage Grotesque for everything else,
+ * including paragraphs and the net-carb numerals.
  * Muted text is text-iron/70 (5.8:1 on Salt), not a new grey.
  */
 @theme {
@@ -15,9 +17,8 @@
   --color-chili: #c23b2a;     /* sparingly: Takeout, Made Keto */
   --color-stone: #d9dcd6;     /* dividers, inactive filters, empty image */
 
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Merriweather", ui-serif, Georgia, serif;
   --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
 
   /* Type scale: the classic 12–72 series from The Elements of Typographic Style. */
   --text-meta: 0.875rem;      /* 14px: credits, times, ratings */
@@ -25,19 +26,19 @@
   --text-ui: 1rem;            /* 16px: nav, buttons */
   --text-ui--line-height: 1.4;
   --text-body: 1.1875rem;     /* 19px: reading text */
-  --text-body--line-height: 1.6;
+  --text-body--line-height: 1.55;
   --text-card: 1.3125rem;     /* 21px: recipe card titles */
-  --text-card--line-height: 1.2;
+  --text-card--line-height: 1.25;
   --text-h3: 1.5rem;          /* 24px */
-  --text-h3--line-height: 1.2;
+  --text-h3--line-height: 1.25;
   --text-h2: 2.25rem;         /* 36px */
-  --text-h2--line-height: 1.1;
+  --text-h2--line-height: 1.15;
   --text-h1: 3rem;            /* 48px */
-  --text-h1--line-height: 1.05;
+  --text-h1--line-height: 1.1;
   --text-cover: 4.5rem;       /* 72px: cover headline */
-  --text-cover--line-height: 0.95;
+  --text-cover--line-height: 1.05;
 
-  --tracking-display: -0.025em;
+  --tracking-display: -0.01em;  /* Merriweather is wide; tighten only slightly */
   --container-page: 80rem;    /* 1280px */
   --container-measure: 68ch;  /* article reading width */
 }
@@ -82,9 +83,9 @@
   }
 }
 
-/* Article and long-form text in Source Serif at reading size. */
+/* Article and long-form text at reading size. */
 @utility prose-reading {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
   max-width: var(--container-measure);

@@ -25,7 +25,7 @@ useSeoMeta({
               {{ lead.title }}
             </NuxtLink>
           </h2>
-          <p v-if="lead.dek" class="mt-4 font-serif text-body">{{ lead.dek }}</p>
+          <p v-if="lead.dek" class="mt-4 font-sans text-body">{{ lead.dek }}</p>
           <p v-if="lead.published_at" class="mt-4 text-meta text-iron/70">{{ formatDate(lead.published_at) }}</p>
         </div>
       </article>
@@ -38,7 +38,7 @@ useSeoMeta({
                 {{ a.title }}
               </NuxtLink>
             </h2>
-            <p v-if="a.dek" class="mt-2 max-w-prose font-serif">{{ a.dek }}</p>
+            <p v-if="a.dek" class="mt-2 max-w-prose font-sans">{{ a.dek }}</p>
           </div>
           <p v-if="a.published_at" class="text-meta text-iron/70 md:text-right">{{ formatDate(a.published_at) }}</p>
         </li>

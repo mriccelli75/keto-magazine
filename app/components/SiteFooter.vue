@@ -6,8 +6,8 @@ const year = new Date().getFullYear()
   <footer class="mt-24 bg-avocado text-salt">
     <div class="mx-auto grid max-w-page gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1fr_auto]">
       <div class="max-w-md">
-        <p class="font-display text-h3 font-extrabold tracking-[-0.045em]">Keto Mag</p>
-        <p class="mt-3 font-serif text-[1.0625rem] leading-relaxed">
+        <p class="font-display text-h3 font-black tracking-[-0.02em]">Keto Mag</p>
+        <p class="mt-3 font-sans text-[1.0625rem] leading-relaxed">
           The best-rated keto recipes on the web, picked daily, plus our own. Every outside recipe links
           back to the cook who wrote it.
         </p>

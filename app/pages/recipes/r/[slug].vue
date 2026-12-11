@@ -53,9 +53,9 @@ useSeoMeta({
       </div>
 
       <div class="lg:pt-4">
-        <h1 class="text-[2.5rem] leading-[1.05] font-extrabold sm:text-h1">{{ r.title }}</h1>
+        <h1 class="text-[2.25rem] leading-[1.1] font-extrabold sm:text-h1">{{ r.title }}</h1>
 
-        <p v-if="r.summary" class="mt-5 font-serif text-body">{{ r.summary }}</p>
+        <p v-if="r.summary" class="mt-5 font-sans text-body">{{ r.summary }}</p>
 
         <dl class="mt-8 divide-y divide-stone border-y border-stone">
           <div v-for="f in facts" :key="f.term" class="grid grid-cols-[8rem_1fr] gap-4 py-3">

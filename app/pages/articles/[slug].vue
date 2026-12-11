@@ -36,8 +36,8 @@ useHead({
 <template>
   <article>
     <header class="max-w-4xl">
-      <h1 class="text-[2.5rem] leading-[1.05] font-extrabold sm:text-h1 lg:text-[3.75rem]">{{ a.title }}</h1>
-      <p v-if="a.dek" class="mt-5 max-w-measure font-serif text-[1.375rem] leading-snug">{{ a.dek }}</p>
+      <h1 class="text-[2.25rem] leading-[1.1] font-extrabold sm:text-h1 lg:text-[3.75rem]">{{ a.title }}</h1>
+      <p v-if="a.dek" class="mt-5 max-w-measure font-sans text-[1.375rem] leading-snug">{{ a.dek }}</p>
       <p v-if="a.published_at" class="mt-5 text-meta text-iron/70">{{ formatDate(a.published_at) }}</p>
     </header>
 
@@ -46,12 +46,12 @@ useHead({
     </div>
 
     <!-- eslint-disable-next-line vue/no-v-html -- our own Markdown, rendered with raw HTML disabled -->
-    <div class="article-body prose prose-lg mt-12 max-w-measure font-serif" v-html="body" />
+    <div class="article-body prose prose-lg mt-12 max-w-measure font-sans" v-html="body" />
   </article>
 </template>
 
 <style scoped>
-/* Typography plugin, tuned to the tokens: Source Serif body, Bricolage headings, Avocado links. */
+/* Typography plugin, tuned to the tokens: Bricolage body, Merriweather headings, Avocado links. */
 .article-body {
   --tw-prose-body: var(--color-iron);
   --tw-prose-headings: var(--color-iron);

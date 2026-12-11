@@ -17,7 +17,7 @@ function inSection(prefixes: string[]) {
 
 <template>
   <header class="mx-auto flex w-full max-w-page flex-col gap-3 px-5 pt-5 pb-8 sm:flex-row sm:items-baseline sm:justify-between sm:px-8 sm:pt-7 sm:pb-12">
-    <NuxtLink to="/" class="font-display text-[2rem] leading-none font-extrabold tracking-[-0.045em] sm:text-[2.5rem]">
+    <NuxtLink to="/" class="font-display text-[2rem] leading-none font-black tracking-[-0.02em] sm:text-[2.5rem]">
       Keto Mag
     </NuxtLink>
 
