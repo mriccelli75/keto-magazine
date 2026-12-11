@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "articles": {
+            "admins": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"articles": {
                   Row: {
                     "author_id": string | null,"body_md": string,"dek": string | null,"hero_image": string | null,"id": string,"published_at": string | null,"slug": string,"status": string,"tags": (string)[],"title": string
                   }

@@ -35,6 +35,11 @@ export default defineNuxtConfig({
     // The calculator is a static shell; meals live in the browser (and in ?m= share links,
     // which are read on the client, so the query string never changes the HTML).
     '/calculator': { isr: 86400 },
+    // Private pages render in the browser only, so no admin HTML is ever cached or server-rendered.
+    '/admin/**': { ssr: false },
+    '/admin': { ssr: false },
+    '/login': { ssr: false },
+    '/confirm': { ssr: false },
   },
   runtimeConfig: {
     // Server-only. USDA FoodData Central key, set with NUXT_FDC_API_KEY. Empty falls back to DEMO_KEY.
