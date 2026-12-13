@@ -433,12 +433,10 @@ Mobile: featured image, then headline, then the meal list as a swipeable strip, 
 
 ## 9. Deploy
 
-```bash
-pnpm i -g vercel
-```
-```bash
-vercel link
-```
+**Live site:** https://keto-magazine.vercel.app (Vercel's production address; no custom domain yet). First deployed 2026-12-13.
+
+The project was created in the Vercel dashboard: **Add New → Project**, import this GitHub repo, and keep the Nuxt preset's build and output settings as they are. Don't use "Import .env": the local `.env` points at the local Supabase and holds scraper keys the site doesn't need.
+
 Add these in the Vercel project settings for Production and Preview:
 
 | Variable | Value |
@@ -450,6 +448,10 @@ Add these in the Vercel project settings for Production and Preview:
 | `NUXT_PUBLIC_SITE_URL` | the domain, once it is connected (optional before that) |
 
 Only `server/api/admin/*` uses the secret key, after checking you're in the `admins` table. Pushing to `main` deploys to production, and PRs get preview URLs.
+
+For the admin magic link to work, set Supabase **Authentication → URL Configuration**: Site URL `https://keto-magazine.vercel.app`, plus `https://keto-magazine.vercel.app/confirm` in Redirect URLs. Update both, and `NUXT_PUBLIC_SITE_URL`, when a domain is connected.
+
+Pages are cached on Vercel for up to an hour (`routeRules` in `nuxt.config.ts`), so the daily scrape shows up on the live site within about an hour of the 06:00 UTC run. The local `pnpm dev` site reads the local Supabase, so it never shows what the production scrapers add.
 
 ---
 
