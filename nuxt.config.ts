@@ -5,12 +5,19 @@ import tailwindcss from '@tailwindcss/vite'
 const recipeQuery = ['cuisine', 'carbs', 'time', 'sort', 'page'] as const
 
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/supabase', '@nuxt/image', '@nuxt/fonts', '@vueuse/nuxt/module'],
+  modules: ['@nuxtjs/supabase', '@nuxt/image', '@nuxt/fonts', '@vueuse/nuxt/module', '@nuxt/icon/module'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [tailwindcss()],
+  },
+  // Icons come only from the installed @iconify-json/* packages, never the Iconify API.
+  // Add a set with `pnpm add -D @iconify-json/<set>` and list it here.
+  icon: {
+    serverBundle: { collections: ['heroicons'] },
+    clientBundle: { scan: true },
+    fallbackToApi: false,
   },
   fonts: {
     families: [
