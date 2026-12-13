@@ -449,6 +449,8 @@ Add these in the Vercel project settings for Production and Preview:
 
 Only `server/api/admin/*` uses the secret key, after checking you're in the `admins` table. Pushing to `main` deploys to production, and PRs get preview URLs.
 
+**Build cache is off** (`VERCEL_FORCE_NO_BUILD_CACHE=1` for Production and Preview). On 2026-12-13, builds that restored Vercel's build cache bundled the wrong h3 version. Every page then failed to load data (`event.req.headers.get is not a function` in the runtime logs), and showed only the header and footer. Clean builds work. If you ever turn the cache back on, check a page renders content after the next deploy.
+
 For the admin magic link to work, set Supabase **Authentication → URL Configuration**: Site URL `https://keto-magazine.vercel.app`, plus `https://keto-magazine.vercel.app/confirm` in Redirect URLs. Update both, and `NUXT_PUBLIC_SITE_URL`, when a domain is connected.
 
 Pages are cached on Vercel for up to an hour (`routeRules` in `nuxt.config.ts`), so the daily scrape shows up on the live site within about an hour of the 06:00 UTC run. The local `pnpm dev` site reads the local Supabase, so it never shows what the production scrapers add.
