@@ -1,0 +1,138 @@
+<script setup lang="ts">
+/**
+ * Phone-width menu: a "Menu" button that opens a full-screen sheet.
+ * Built on a modal <dialog>, so the browser keeps focus inside it, closes it on Escape
+ * and hands focus back to the button.
+ */
+const route = useRoute()
+const dialog = ref<HTMLDialogElement | null>(null)
+const open = ref(false)
+
+function show() {
+  dialog.value?.showModal()
+  open.value = true
+}
+
+function close() {
+  dialog.value?.close()
+}
+
+/** Fires however the dialog closes: the Close button, Escape, or close() above. */
+function onClose() {
+  open.value = false
+}
+
+// Stop the page behind the sheet from scrolling while it's open.
+watch(open, (isOpen) => {
+  document.documentElement.style.overflow = isOpen ? 'hidden' : ''
+})
+
+// Following a link closes the sheet (tapping the page you're on is handled by @click).
+watch(() => route.fullPath, close)
+
+// The sheet is phone-only: close it if the window grows past the sm breakpoint.
+let wide: MediaQueryList | undefined
+function onWide(e: MediaQueryListEvent) {
+  if (e.matches) close()
+}
+onMounted(() => {
+  wide = window.matchMedia('(min-width: 40rem)')
+  wide.addEventListener('change', onWide)
+})
+onBeforeUnmount(() => {
+  wide?.removeEventListener('change', onWide)
+  document.documentElement.style.overflow = ''
+})
+</script>
+
+<template>
+  <div>
+    <button
+      type="button"
+      class="-mr-2 min-h-11 px-2 text-ui font-semibold"
+      aria-haspopup="dialog"
+      :aria-expanded="open"
+      aria-controls="mobile-menu"
+      @click="show"
+    >
+      Menu
+    </button>
+
+    <dialog
+      id="mobile-menu"
+      ref="dialog"
+      aria-label="Menu"
+      class="menu-sheet m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-avocado text-salt"
+      @close="onClose"
+    >
+      <div class="flex min-h-full flex-col px-5 pt-5 pb-10">
+        <div class="flex items-center justify-between">
+          <NuxtLink to="/" class="font-display text-[2rem] leading-none font-black tracking-[-0.02em]" @click="close">
+            Keto Mag
+          </NuxtLink>
+          <button type="button" class="-mr-2 min-h-11 px-2 text-ui font-semibold" @click="close">
+            Close
+          </button>
+        </div>
+
+        <nav aria-label="Main" class="mt-12">
+          <ul>
+            <li v-for="link in MAIN_LINKS" :key="link.to">
+              <NuxtLink
+                :to="link.to"
+                class="block py-2 font-display text-h2 font-black decoration-salt decoration-[3px] underline-offset-[8px]"
+                :class="{ underline: inSection(route.path, link.section) }"
+                :aria-current="inSection(route.path, link.section) ? 'page' : undefined"
+                @click="close"
+              >
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="menu-meals" class="mt-auto border-t border-salt/30 pt-6">
+          <h2 id="menu-meals" class="font-sans text-meta font-semibold tracking-normal text-salt/85">
+            Recipes by meal
+          </h2>
+          <ul class="-mx-2 mt-2 flex flex-wrap">
+            <li v-for="meal in MEALS" :key="meal.slug">
+              <NuxtLink
+                :to="`/recipes/${meal.slug}`"
+                class="block px-2 py-2.5 text-ui font-semibold underline-offset-4 hover:underline"
+                :class="{ underline: route.path === `/recipes/${meal.slug}` }"
+                :aria-current="route.path === `/recipes/${meal.slug}` ? 'page' : undefined"
+                @click="close"
+              >
+                {{ meal.plural }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </dialog>
+  </div>
+</template>
+
+<style scoped>
+.menu-sheet::backdrop {
+  background: transparent;
+}
+
+/* Focus ring in Salt so it shows on the Avocado sheet. */
+.menu-sheet :focus-visible {
+  outline-color: var(--color-salt);
+}
+
+/* One short slide when the sheet opens; the global reduced-motion rule turns it off. */
+.menu-sheet[open] {
+  animation: menu-in 180ms ease-out;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+</style>
