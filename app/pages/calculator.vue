@@ -65,7 +65,7 @@ useSeoMeta({
         <p class="mt-2 max-w-xl text-meta text-iron/70">Split a dish into parts, such as crust, sauce and toppings, to see where the carbs come from.</p>
       </div>
 
-      <aside class="lg:sticky lg:top-6 lg:self-start">
+      <aside class="lg:sticky lg:top-24 lg:self-start">
         <MealTotals :builder="builder" />
       </aside>
     </div>

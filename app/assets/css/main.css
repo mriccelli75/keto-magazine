@@ -45,6 +45,8 @@
 
 @layer base {
   html {
+    /* Keep in-page jumps (skip link, anchors) clear of the fixed header bar. */
+    scroll-padding-top: 5rem;
     background-color: var(--color-salt);
     color: var(--color-iron);
     font-family: var(--font-sans);
