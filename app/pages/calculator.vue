@@ -22,6 +22,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="[{ label: 'Calculator' }]" />
     <PageIntro
       title="Carb calculator"
       dek="Build a meal from real foods, split it into parts, and see the net carbs in each serving."

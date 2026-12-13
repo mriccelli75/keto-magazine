@@ -20,6 +20,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="[RECIPES_CRUMB, { label: meal.plural }]" />
     <PageIntro :title="title" />
     <RecipeBrowser
       :filters="filters"

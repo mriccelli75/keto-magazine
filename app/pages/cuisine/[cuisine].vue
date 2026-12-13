@@ -21,6 +21,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="[RECIPES_CRUMB, { label: cuisine.label }]" />
     <PageIntro :title="title">
       <p v-if="isTakeout" class="mt-4">
         Part of <NuxtLink to="/takeout" class="font-semibold text-chili underline underline-offset-4">Takeout, made keto</NuxtLink>.

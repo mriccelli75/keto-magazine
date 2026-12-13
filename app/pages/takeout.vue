@@ -10,6 +10,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="[{ label: 'Takeout, made keto' }]" />
     <!-- Full-bleed Chili band: the column's one colour. -->
     <div class="full-bleed bg-chili text-salt">
       <div class="mx-auto max-w-page px-5 py-14 sm:px-8 sm:py-20">
