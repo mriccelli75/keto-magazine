@@ -1,5 +1,18 @@
 <script setup lang="ts">
 const route = useRoute()
+const panel = ref<{ show: () => void, open: boolean } | null>(null)
+
+function isTyping(el: EventTarget | null) {
+  return el instanceof HTMLElement
+    && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))
+}
+
+// Pressing "/" anywhere on the page opens search.
+useEventListener('keydown', (e: KeyboardEvent) => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target) || panel.value?.open) return
+  e.preventDefault()
+  panel.value?.show()
+})
 </script>
 
 <template>
@@ -8,7 +21,7 @@ const route = useRoute()
       Keto Mag
     </NuxtLink>
 
-    <div class="flex items-center gap-1 sm:gap-4 lg:gap-6">
+    <div class="flex items-center gap-1 sm:gap-3">
       <nav aria-label="Main" class="hidden sm:block">
         <ul class="-mx-2 flex flex-wrap">
           <li v-for="link in MAIN_LINKS" :key="link.to">
@@ -24,18 +37,21 @@ const route = useRoute()
         </ul>
       </nav>
 
-      <!-- Wide screens: the field itself. Narrower: a link to the search page. -->
-      <SiteSearch shortcut class="hidden w-52 lg:block" />
-      <NuxtLink
-        to="/search"
-        class="grid size-11 place-items-center lg:hidden"
-        :aria-current="route.path === '/search' ? 'page' : undefined"
+      <button
+        type="button"
+        class="grid size-11 place-items-center self-center hover:text-avocado"
+        aria-label="Search"
+        aria-haspopup="dialog"
+        aria-controls="search-panel"
+        :aria-expanded="panel?.open ?? false"
+        @click="panel?.show()"
       >
         <Icon name="heroicons:magnifying-glass-20-solid" class="size-6" />
-        <span class="sr-only">Search</span>
-      </NuxtLink>
+      </button>
 
       <MobileMenu class="sm:hidden" />
     </div>
+
+    <SearchPanel ref="panel" />
   </header>
 </template>

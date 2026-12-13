@@ -118,9 +118,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <SiteSearch tone="sheet" class="mt-10" @search="close" />
-
-        <nav aria-label="Main" class="mt-10">
+        <nav aria-label="Main" class="mt-12">
           <ul>
             <li v-for="link in MAIN_LINKS" :key="link.to">
               <NuxtLink
