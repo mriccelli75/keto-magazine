@@ -1,75 +1,33 @@
-# Nuxt Minimal Starter
+# keto-mag
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+An editorial, magazine-style website for keto recipes and lifestyle articles: our own articles and recipes, plus daily curated picks of top-rated keto recipes and YouTube videos.
 
-## Setup
+**Live site:** https://keto-magazine.vercel.app
 
-Make sure to install dependencies:
+Built with Nuxt 4, Tailwind CSS v4 and Supabase, hosted on Vercel. The full build plan is in [`PLAN.md`](PLAN.md); deployment notes are in its section 9.
+
+## Develop
+
+Needs Node 22, pnpm, Docker (for local Supabase) and the Supabase CLI. Copy `.env.example` to `.env` and fill it in.
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+supabase start      # local Supabase
+supabase db reset   # build the local database from migrations and seed
+pnpm dev            # http://localhost:3000
 ```
 
-## Development Server
+The local site reads the local database, not production.
 
-Start the development server on `http://localhost:3000`:
+## Other commands
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+pnpm test              # unit tests
+pnpm gen:types         # regenerate Supabase types after a migration
+pnpm functions:serve   # run the Edge Functions locally
+pnpm functions:check   # type-check, lint and test the Edge Functions (needs Deno)
 ```
 
-## Production
+## Deploy
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Merging to `main` deploys to production on Vercel. Pull requests get preview URLs.
