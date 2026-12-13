@@ -50,10 +50,17 @@ const inverse = computed(() => props.tone === 'inverse')
 
     <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-meta" :class="inverse ? 'text-salt' : 'text-iron/70'">
       <span v-if="recipe.source">{{ recipe.source.name }}</span>
-      <span v-if="time">{{ time }}</span>
+      <span v-if="time" class="inline-flex items-center gap-1">
+        <Icon name="heroicons:clock-16-solid" class="size-4 shrink-0" />
+        {{ time }}
+      </span>
       <span v-if="rating">
         <span class="sr-only">Rated {{ rating.value }} out of 5 from {{ rating.count }} reviews</span>
-        <span aria-hidden="true">{{ rating.value }} <span :class="inverse ? 'text-salt' : 'text-iron'">★</span> ({{ rating.count }})</span>
+        <!-- The star stays Iron (Salt on a band): Yolk is reserved for net carbs. -->
+        <span aria-hidden="true" class="inline-flex items-center gap-1">
+          <Icon name="heroicons:star-16-solid" class="size-4 shrink-0" :class="inverse ? 'text-salt' : 'text-iron'" />
+          {{ rating.value }} ({{ rating.count }})
+        </span>
       </span>
     </p>
   </article>
