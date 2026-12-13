@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { data: sections } = await useTakeout(4)
+const { data: sections, error } = await useTakeout(4)
+useFailOnError(error)
 
 useSeoMeta({
   title: 'Takeout, made keto',

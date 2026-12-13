@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { data: articles } = await useArticles()
+const { data: articles, error } = await useArticles()
+useFailOnError(error)
 
 const lead = computed(() => articles.value?.[0] ?? null)
 const rest = computed(() => articles.value?.slice(1) ?? [])

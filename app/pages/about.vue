@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { data: sources } = await useSources()
+const { data: sources, error } = await useSources()
+useFailOnError(error)
 
 const blogs = computed(() => (sources.value ?? []).filter(s => s.kind === 'blog'))
 const channels = computed(() => (sources.value ?? []).filter(s => s.kind === 'youtube'))

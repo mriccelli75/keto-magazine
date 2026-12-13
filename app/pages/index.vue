@@ -1,9 +1,11 @@
 <script setup lang="ts">
-const [{ data: cover }, { data: videos }, { data: articles }] = await Promise.all([
+// The cover is the page; if videos or articles fail, those sections are left out.
+const [{ data: cover, error: coverError }, { data: videos }, { data: articles }] = await Promise.all([
   useCover(),
   useVideos({ limit: 8 }),
   useArticles(4),
 ])
+useFailOnError(coverError)
 
 const story = computed(() => cover.value?.story ?? null)
 const takeoutPicks = computed(() => cover.value?.takeout ?? [])

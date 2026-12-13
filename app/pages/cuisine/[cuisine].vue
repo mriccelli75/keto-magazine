@@ -9,7 +9,8 @@ const route = useRoute()
 const cuisine = computed(() => cuisineByValue(String(route.params.cuisine))!)
 const isTakeout = computed(() => (TAKEOUT_CUISINES as readonly string[]).includes(cuisine.value.value))
 const filters = computed<RecipeFilters>(() => ({ ...parseRecipeQuery(route.query), meal: null, cuisine: cuisine.value.value }))
-const { data } = await useRecipeSearch(filters)
+const { data, error } = await useRecipeSearch(filters)
+useFailOnError(error)
 
 const title = computed(() => `Keto ${cuisine.value.label} recipes`)
 useSeoMeta({
