@@ -38,7 +38,7 @@ export function useCover() {
     for (const r of [feature, storyCandidates, more, ...slots]) {
       if (r.error) {
         console.error('[cover]', r.error.message)
-        throw createError({ statusCode: 500, statusMessage: 'The cover could not be loaded' })
+        throw createError({ statusCode: 500, statusMessage: 'The home page could not be loaded' })
       }
     }
 

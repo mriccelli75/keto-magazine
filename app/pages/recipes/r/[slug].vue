@@ -1,7 +1,9 @@
 <script setup lang="ts">
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
-const { data: recipe } = await useRecipe(slug)
+const { data: recipe, error } = await useRecipe(slug)
+// A failed load shows the error page; only a missing recipe is a 404.
+useFailOnError(error)
 
 if (!recipe.value) {
   throw createError({ statusCode: 404, statusMessage: 'Recipe not found', fatal: true })

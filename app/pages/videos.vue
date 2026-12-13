@@ -3,7 +3,8 @@ import type { VideoSort } from '~/composables/useVideos'
 
 const route = useRoute()
 const sort = computed<VideoSort>(() => (route.query.sort === 'new' ? 'new' : 'top'))
-const { data: videos } = await useVideos({ sort })
+const { data: videos, error } = await useVideos({ sort })
+useFailOnError(error)
 
 const options = computed(() => [
   { label: 'Most watched', to: { path: '/videos' }, active: sort.value === 'top' },

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const route = useRoute()
-const { data: article } = await useArticle(() => String(route.params.slug))
+const { data: article, error } = await useArticle(() => String(route.params.slug))
+// A failed load shows the error page; only a missing article is a 404.
+useFailOnError(error)
 
 if (!article.value) {
   throw createError({ statusCode: 404, statusMessage: 'Article not found', fatal: true })

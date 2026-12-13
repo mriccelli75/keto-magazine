@@ -7,8 +7,12 @@ const notFound = computed(() => props.error.statusCode === 404)
 
 useHead({ title: () => (notFound.value ? 'Page not found' : 'Something went wrong') })
 
-function retry() {
-  clearError({ redirect: useRoute().fullPath })
+/** The data request that failed, e.g. "Recipes could not be loaded", without a trailing full stop. */
+const detail = computed(() => (props.error.statusMessage || 'This page could not be loaded').replace(/\.$/, ''))
+
+/** A full reload, so the page and its data are fetched fresh rather than from this tab's state. */
+function reload() {
+  window.location.reload()
 }
 </script>
 
@@ -25,10 +29,15 @@ function retry() {
       </template>
       <template v-else>
         <h1 class="text-h1 font-extrabold">This page didn't load</h1>
-        <p class="mt-4 font-sans text-body">{{ error.statusMessage || 'Something went wrong on our side.' }} Try again in a moment.</p>
-        <button type="button" class="mt-8 bg-avocado px-6 py-3.5 text-ui font-bold text-salt hover:bg-iron" @click="retry">
-          Try again
-        </button>
+        <p class="mt-4 font-sans text-body">
+          {{ detail }}. Reload the page to try again. If it still doesn't load, come back in a few minutes.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <button type="button" class="bg-avocado px-6 py-3.5 text-ui font-bold text-salt hover:bg-iron" @click="reload">
+            Reload page
+          </button>
+          <a href="/" class="text-ui font-semibold text-avocado underline underline-offset-4">Go to the home page</a>
+        </div>
       </template>
     </div>
   </NuxtLayout>

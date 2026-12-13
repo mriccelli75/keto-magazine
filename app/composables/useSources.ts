@@ -12,7 +12,7 @@ export function useSources() {
       .order('name')
     if (error) {
       console.error('[sources]', error.message)
-      throw createError({ statusCode: 500, statusMessage: 'Sources could not be loaded' })
+      throw createError({ statusCode: 500, statusMessage: 'Our list of sources could not be loaded' })
     }
     return data
   })

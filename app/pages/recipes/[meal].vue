@@ -8,7 +8,8 @@ definePageMeta({
 const route = useRoute()
 const meal = computed(() => mealBySlug(String(route.params.meal))!)
 const filters = computed<RecipeFilters>(() => ({ meal: meal.value.value, ...parseRecipeQuery(route.query) }))
-const { data } = await useRecipeSearch(filters)
+const { data, error } = await useRecipeSearch(filters)
+useFailOnError(error)
 
 const title = computed(() => `Keto ${meal.value.plural.toLowerCase()}`)
 useSeoMeta({

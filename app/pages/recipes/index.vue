@@ -3,7 +3,8 @@ import type { RecipeFilters } from '~/utils/taxonomy'
 
 const route = useRoute()
 const filters = computed<RecipeFilters>(() => ({ meal: null, ...parseRecipeQuery(route.query) }))
-const { data } = await useRecipeSearch(filters)
+const { data, error } = await useRecipeSearch(filters)
+useFailOnError(error)
 
 useSeoMeta({
   title: 'Keto recipes',
