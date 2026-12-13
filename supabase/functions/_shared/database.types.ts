@@ -39,14 +39,14 @@ export type Database = {
                   ]
                 },"articles": {
                   Row: {
-                    "author_id": string | null,"body_md": string,"dek": string | null,"hero_image": string | null,"id": string,"published_at": string | null,"slug": string,"status": string,"tags": (string)[],"title": string
+                    "author_id": string | null,"body_md": string,"dek": string | null,"hero_image": string | null,"id": string,"published_at": string | null,"search": unknown,"slug": string,"status": string,"tags": (string)[],"title": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "author_id"?: string | null,"body_md": string,"dek"?: string | null,"hero_image"?: string | null,"id"?: string,"published_at"?: string | null,"slug": string,"status"?: string,"tags"?: (string)[],"title": string
+                    "author_id"?: string | null,"body_md": string,"dek"?: string | null,"hero_image"?: string | null,"id"?: string,"published_at"?: string | null,"search"?: never,"slug": string,"status"?: string,"tags"?: (string)[],"title": string
                   }
                   Update: {
-                    "author_id"?: string | null,"body_md"?: string,"dek"?: string | null,"hero_image"?: string | null,"id"?: string,"published_at"?: string | null,"slug"?: string,"status"?: string,"tags"?: (string)[],"title"?: string
+                    "author_id"?: string | null,"body_md"?: string,"dek"?: string | null,"hero_image"?: string | null,"id"?: string,"published_at"?: string | null,"search"?: never,"slug"?: string,"status"?: string,"tags"?: (string)[],"title"?: string
                   }
                   Relationships: [
                     
@@ -67,14 +67,14 @@ export type Database = {
                   ]
                 },"recipes": {
                   Row: {
-                    "author": string | null,"cuisine": Database["public"]['Enums']["cuisine"],"first_seen_at": string,"hidden": boolean,"id": string,"image_url": string | null,"last_seen_at": string,"meal_types": (Database["public"]['Enums']["meal_type"])[],"net_carbs_g": number | null,"published_at": string | null,"rating": number | null,"review_count": number,"score": number | null,"slug": string,"source_id": string | null,"summary": string | null,"title": string,"total_time_min": number | null,"url": string
+                    "author": string | null,"cuisine": Database["public"]['Enums']["cuisine"],"first_seen_at": string,"hidden": boolean,"id": string,"image_url": string | null,"last_seen_at": string,"meal_types": (Database["public"]['Enums']["meal_type"])[],"net_carbs_g": number | null,"published_at": string | null,"rating": number | null,"review_count": number,"score": number | null,"search": unknown,"slug": string,"source_id": string | null,"summary": string | null,"title": string,"total_time_min": number | null,"url": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "author"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"first_seen_at"?: string,"hidden"?: boolean,"id"?: string,"image_url"?: string | null,"last_seen_at"?: string,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"net_carbs_g"?: number | null,"published_at"?: string | null,"rating"?: number | null,"review_count"?: number,"score"?: number | null,"slug": string,"source_id"?: string | null,"summary"?: string | null,"title": string,"total_time_min"?: number | null,"url": string
+                    "author"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"first_seen_at"?: string,"hidden"?: boolean,"id"?: string,"image_url"?: string | null,"last_seen_at"?: string,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"net_carbs_g"?: number | null,"published_at"?: string | null,"rating"?: number | null,"review_count"?: number,"score"?: number | null,"search"?: never,"slug": string,"source_id"?: string | null,"summary"?: string | null,"title": string,"total_time_min"?: number | null,"url": string
                   }
                   Update: {
-                    "author"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"first_seen_at"?: string,"hidden"?: boolean,"id"?: string,"image_url"?: string | null,"last_seen_at"?: string,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"net_carbs_g"?: number | null,"published_at"?: string | null,"rating"?: number | null,"review_count"?: number,"score"?: number | null,"slug"?: string,"source_id"?: string | null,"summary"?: string | null,"title"?: string,"total_time_min"?: number | null,"url"?: string
+                    "author"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"first_seen_at"?: string,"hidden"?: boolean,"id"?: string,"image_url"?: string | null,"last_seen_at"?: string,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"net_carbs_g"?: number | null,"published_at"?: string | null,"rating"?: number | null,"review_count"?: number,"score"?: number | null,"search"?: never,"slug"?: string,"source_id"?: string | null,"summary"?: string | null,"title"?: string,"total_time_min"?: number | null,"url"?: string
                   }
                   Relationships: [
                     {
@@ -135,14 +135,14 @@ isOneToOne: false
                   ]
                 },"videos": {
                   Row: {
-                    "channel_title": string | null,"cuisine": Database["public"]['Enums']["cuisine"],"fetched_at": string,"hidden": boolean,"id": string,"like_count": number | null,"meal_types": (Database["public"]['Enums']["meal_type"])[],"published_at": string | null,"score": number | null,"source_id": string | null,"thumbnail_url": string | null,"title": string,"view_count": number | null,"youtube_id": string
+                    "channel_title": string | null,"cuisine": Database["public"]['Enums']["cuisine"],"fetched_at": string,"hidden": boolean,"id": string,"like_count": number | null,"meal_types": (Database["public"]['Enums']["meal_type"])[],"published_at": string | null,"score": number | null,"search": unknown,"source_id": string | null,"thumbnail_url": string | null,"title": string,"view_count": number | null,"youtube_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"published_at"?: string | null,"score"?: number | null,"source_id"?: string | null,"thumbnail_url"?: string | null,"title": string,"view_count"?: number | null,"youtube_id": string
+                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"published_at"?: string | null,"score"?: number | null,"search"?: never,"source_id"?: string | null,"thumbnail_url"?: string | null,"title": string,"view_count"?: number | null,"youtube_id": string
                   }
                   Update: {
-                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"published_at"?: string | null,"score"?: number | null,"source_id"?: string | null,"thumbnail_url"?: string | null,"title"?: string,"view_count"?: number | null,"youtube_id"?: string
+                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"published_at"?: string | null,"score"?: number | null,"search"?: never,"source_id"?: string | null,"thumbnail_url"?: string | null,"title"?: string,"view_count"?: number | null,"youtube_id"?: string
                   }
                   Relationships: [
                     {
@@ -173,7 +173,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "claim_blog_source":
+            "article_search_doc":
+{ Args: { "body_md": string,"dek": string,"tags": (string)[],"title": string }; Returns: unknown
+                           },
+"claim_blog_source":
 { Args: Record<PropertyKey, never>; Returns: {
               "active": boolean,
 "base_url": string,
@@ -197,6 +200,30 @@ isOneToOne: false
                            },
 "rank_content":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"recipe_search_doc":
+{ Args: { "author": string,"cuisine": Database["public"]['Enums']["cuisine"],"summary": string,"title": string }; Returns: unknown
+                           },
+"search_articles":
+{ Args: { "max_results"?: number,"q": string }; Returns: {
+              "dek": string,"hero_image": string,"id": string,"published_at": string,"slug": string,"tags": (string)[],"title": string
+            }[]
+                           },
+"search_recipes":
+{ Args: { "max_results"?: number,"q": string }; Returns: {
+              "cuisine": Database["public"]['Enums']["cuisine"],"id": string,"image_url": string,"meal_types": (Database["public"]['Enums']["meal_type"])[],"net_carbs_g": number,"rating": number,"review_count": number,"slug": string,"source_name": string,"title": string,"total_time_min": number
+            }[]
+                           },
+"search_videos":
+{ Args: { "max_results"?: number,"q": string }; Returns: {
+              "channel_title": string,"cuisine": Database["public"]['Enums']["cuisine"],"id": string,"published_at": string,"thumbnail_url": string,"title": string,"view_count": number,"youtube_id": string
+            }[]
+                           },
+"site_search_query":
+{ Args: { "q": string }; Returns: unknown
+                           },
+"video_search_doc":
+{ Args: { "channel_title": string,"cuisine": Database["public"]['Enums']["cuisine"],"title": string }; Returns: unknown
                            }
           }
           Enums: {

@@ -39,6 +39,8 @@ export default defineNuxtConfig({
     '/articles': { isr: 3600 },
     '/articles/**': { isr: 3600 },
     '/about': { isr: 86400 },
+    // Rendered for each request: a cache keyed on free-text searches would rarely be reused.
+    '/search': { isr: false },
     // The calculator is a static shell; meals live in the browser (and in ?m= share links,
     // which are read on the client, so the query string never changes the HTML).
     '/calculator': { isr: 86400 },
