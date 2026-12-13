@@ -85,12 +85,11 @@ onBeforeUnmount(() => {
             <li v-for="link in MAIN_LINKS" :key="link.to">
               <NuxtLink
                 :to="link.to"
-                class="block py-2 font-display text-h2 font-black decoration-salt decoration-[3px] underline-offset-[8px]"
-                :class="{ underline: inSection(route.path, link.section) }"
+                class="menu-link block py-2 font-display text-h2 font-black"
                 :aria-current="inSection(route.path, link.section) ? 'page' : undefined"
                 @click="close"
               >
-                {{ link.label }}
+                <span class="menu-line [--line:3px]">{{ link.label }}</span>
               </NuxtLink>
             </li>
           </ul>
@@ -104,12 +103,11 @@ onBeforeUnmount(() => {
             <li v-for="meal in MEALS" :key="meal.slug">
               <NuxtLink
                 :to="`/recipes/${meal.slug}`"
-                class="block px-2 py-2.5 text-ui font-semibold underline-offset-4 hover:underline"
-                :class="{ underline: route.path === `/recipes/${meal.slug}` }"
+                class="menu-link block px-2 py-2.5 text-ui font-semibold"
                 :aria-current="route.path === `/recipes/${meal.slug}` ? 'page' : undefined"
                 @click="close"
               >
-                {{ meal.plural }}
+                <span class="menu-line [--line:2px]">{{ meal.plural }}</span>
               </NuxtLink>
             </li>
           </ul>
@@ -127,6 +125,39 @@ onBeforeUnmount(() => {
 /* Focus ring in Salt so it shows on the Avocado sheet. */
 .menu-sheet :focus-visible {
   outline-color: var(--color-salt);
+}
+
+/*
+ * A bottom border under each link's text. It draws in from the left on hover and is always
+ * shown for the page you're on. Hover only where there's a real pointer, so a tap doesn't
+ * leave it stuck on. The global reduced-motion rule makes it appear without the slide.
+ */
+.menu-line {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1em;
+  height: var(--line);
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+
+.menu-link[aria-current="page"] .menu-line::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .menu-link:hover .menu-line::after {
+    transform: scaleX(1);
+  }
 }
 
 /* One short slide when the sheet opens; the global reduced-motion rule turns it off. */
