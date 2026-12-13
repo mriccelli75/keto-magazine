@@ -13,6 +13,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="[{ label: 'Articles' }]" />
     <PageIntro title="Articles" dek="Our own guides and stories about cooking and eating keto." />
 
     <template v-if="lead">

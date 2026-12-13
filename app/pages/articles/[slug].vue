@@ -37,6 +37,7 @@ useHead({
 
 <template>
   <article>
+    <SiteBreadcrumbs :items="[{ label: 'Articles', to: '/articles' }, { label: a.title }]" />
     <header class="max-w-4xl">
       <h1 class="text-[2.25rem] leading-[1.1] font-extrabold sm:text-h1 lg:text-[3.75rem]">{{ a.title }}</h1>
       <p v-if="a.dek" class="mt-5 max-w-measure font-sans text-[1.375rem] leading-snug">{{ a.dek }}</p>

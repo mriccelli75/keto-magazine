@@ -14,6 +14,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="[{ label: 'Recipes' }]" />
     <PageIntro title="Keto recipes" dek="The best-rated keto recipes we've found, with net carbs on every one." />
     <RecipeBrowser
       :filters="filters"

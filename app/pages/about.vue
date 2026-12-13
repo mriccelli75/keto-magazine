@@ -13,6 +13,7 @@ useSeoMeta({
 
 <template>
   <div class="max-w-measure">
+    <SiteBreadcrumbs :items="[{ label: 'About' }]" />
     <PageIntro title="About Keto Mag" />
 
     <div class="prose-reading mt-8 space-y-5">

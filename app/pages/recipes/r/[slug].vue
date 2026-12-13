@@ -17,6 +17,10 @@ const sourceName = computed(() =>
   r.value.source?.name ?? (recipeUrl.value ? new URL(recipeUrl.value).hostname.replace(/^www\./, '') : 'the original site'))
 const cuisine = computed(() => cuisineByValue(r.value.cuisine))
 const meals = computed(() => r.value.meal_types.map(m => mealByValue(m)))
+const crumbs = computed(() => {
+  const category = recipeCategory(r.value)
+  return [RECIPES_CRUMB, ...(category ? [category] : []), { label: r.value.title }]
+})
 
 const facts = computed(() => [
   { term: 'Net carbs', detail: r.value.net_carbs_g === null ? 'Not listed' : `${Number(r.value.net_carbs_g)}g per serving` },
@@ -37,6 +41,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="crumbs" />
     <article class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
       <div class="flex flex-col">
         <div class="aspect-[4/5] overflow-hidden bg-stone">

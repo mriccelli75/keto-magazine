@@ -19,6 +19,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <SiteBreadcrumbs :items="[{ label: 'Videos' }]" />
     <PageIntro title="Keto recipe videos" dek="Recipe videos from the keto cooks we trust. Press play to watch here; nothing plays on its own." />
 
     <section aria-label="Sort videos" class="mt-10 border-y border-stone py-6">
