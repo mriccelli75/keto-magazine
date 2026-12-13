@@ -49,13 +49,16 @@ onBeforeUnmount(() => {
   <div>
     <button
       type="button"
-      class="-mr-2 min-h-11 px-2 text-ui font-semibold"
+      class="-mr-2.5 grid size-11 place-items-center"
+      aria-label="Open menu"
       aria-haspopup="dialog"
       :aria-expanded="open"
       aria-controls="mobile-menu"
       @click="show"
     >
-      Menu
+      <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
     </button>
 
     <dialog
@@ -70,8 +73,10 @@ onBeforeUnmount(() => {
           <NuxtLink to="/" class="font-display text-[2rem] leading-none font-black tracking-[-0.02em]" @click="close">
             Keto Mag
           </NuxtLink>
-          <button type="button" class="-mr-2 min-h-11 px-2 text-ui font-semibold" @click="close">
-            Close
+          <button type="button" class="-mr-2.5 grid size-11 place-items-center" aria-label="Close menu" @click="close">
+            <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" aria-hidden="true">
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
           </button>
         </div>
 
