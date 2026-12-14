@@ -3,7 +3,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="mt-24 bg-avocado text-salt">
+  <footer class="bg-avocado text-salt">
     <div class="mx-auto grid max-w-page gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1fr_auto]">
       <div class="max-w-md">
         <p class="font-display text-h3 font-black tracking-[-0.02em]">Keto Mag</p>

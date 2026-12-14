@@ -104,6 +104,22 @@
   margin-inline: calc(50% - 50vw);
 }
 
+/*
+ * Wood grain: a light texture for alternating plain sections on the home page, like a pale
+ * cutting board. Two SVG noise tiles in Cast Iron (#1e2321 = 0.118 0.137 0.129):
+ * - grain lines: noise stretched sideways, then mapped through a repeating alpha table so it draws
+ *   long, wavy contour lines;
+ * - fibres: short horizontal flecks for the grainy surface.
+ * Both stay at a few percent opacity, so text contrast is unchanged. Static, so nothing to turn off
+ * for reduced motion. Use it through <HomeSection grain>.
+ */
+@utility bg-grain {
+  background-color: var(--color-salt);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.9' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.118 0 0 0 0 0.137 0 0 0 0 0.129 0.3 0 0 0 -0.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='450'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0018 0.016' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.118 0 0 0 0 0.137 0 0 0 0 0.129 2.2 0 0 0 -0.6'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 .055 0 0 0 .04 0 0 0 .055 0 0 0 .04 0 0 0 .055 0 0 0 .04 0 0 0 .055 0 0 0 .04 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+
 @layer base {
   /* full-bleed uses 50vw, which includes the scrollbar; clip the sliver it can overhang. */
   body {

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ flushFooter: true })
+
 // The cover is the page; if videos or articles fail, those sections are left out.
 const [{ data: cover, error: coverError }, { data: videos }, { data: articles }] = await Promise.all([
   useCover(),
@@ -10,6 +12,19 @@ useFailOnError(coverError)
 const story = computed(() => cover.value?.story ?? null)
 const takeoutPicks = computed(() => cover.value?.takeout ?? [])
 
+/**
+ * Plain sections alternate between Salt and the wood-grain texture, counting only the sections
+ * that render. The cover is first and stays plain; the Chili Takeout band isn't counted.
+ */
+const grain = computed(() => {
+  const plain = [
+    videos.value?.length ? 'watch' : null,
+    articles.value?.length ? 'reads' : null,
+    cover.value?.more.length ? 'more' : null,
+  ].filter(Boolean)
+  return new Set(plain.filter((_, i) => i % 2 === 0))
+})
+
 useSeoMeta({
   title: '',
   description: 'The best-rated keto recipes on the web, picked daily, with net carbs up front. Plus Takeout, Made Keto: Chinese, Italian and Mexican favourites.',
@@ -19,7 +34,7 @@ useSeoMeta({
 <template>
   <div>
     <!-- Cover story and today's picks -->
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-14">
+    <div class="grid grid-cols-1 gap-12 pb-12 sm:pb-16 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-14">
       <article v-if="story" class="group relative flex flex-col">
         <div class="aspect-[4/3] overflow-hidden bg-stone">
           <img
@@ -47,23 +62,21 @@ useSeoMeta({
     </div>
 
     <!-- Takeout, made keto: full-bleed Chili band -->
-    <section v-if="takeoutPicks.length" aria-labelledby="takeout-heading" class="full-bleed mt-24 bg-chili text-salt">
-      <div class="mx-auto max-w-page px-5 py-14 sm:px-8 sm:py-16">
-        <div class="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 id="takeout-heading" class="text-[2.25rem] leading-none font-extrabold sm:text-h1">Takeout, made keto</h2>
-          <NuxtLink to="/takeout" class="font-semibold underline underline-offset-4">See all takeout recipes</NuxtLink>
-        </div>
-        <ul class="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-3">
-          <li v-for="t in takeoutPicks" :key="t.cuisine">
-            <p class="mb-3 font-display text-h3 font-bold">{{ cuisineByValue(t.cuisine)!.label }}</p>
-            <RecipeCard :recipe="t.recipe" tone="inverse" />
-          </li>
-        </ul>
+    <HomeSection v-if="takeoutPicks.length" aria-labelledby="takeout-heading" class="bg-chili text-salt">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="takeout-heading" class="text-[2.25rem] leading-none font-extrabold sm:text-h1">Takeout, made keto</h2>
+        <NuxtLink to="/takeout" class="font-semibold underline underline-offset-4">See all takeout recipes</NuxtLink>
       </div>
-    </section>
+      <ul class="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-3">
+        <li v-for="t in takeoutPicks" :key="t.cuisine">
+          <p class="mb-3 font-display text-h3 font-bold">{{ cuisineByValue(t.cuisine)!.label }}</p>
+          <RecipeCard :recipe="t.recipe" tone="inverse" />
+        </li>
+      </ul>
+    </HomeSection>
 
     <!-- Video rail -->
-    <section v-if="videos?.length" aria-labelledby="watch-heading" class="mt-24">
+    <HomeSection v-if="videos?.length" :grain="grain.has('watch')" aria-labelledby="watch-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="watch-heading" class="text-h2 font-bold">Watch</h2>
         <NuxtLink to="/videos" class="font-semibold text-avocado underline underline-offset-4">See all videos</NuxtLink>
@@ -73,10 +86,10 @@ useSeoMeta({
           <VideoCard :video="v" />
         </li>
       </ul>
-    </section>
+    </HomeSection>
 
     <!-- Our articles, when there are any -->
-    <section v-if="articles?.length" aria-labelledby="reads-heading" class="mt-24">
+    <HomeSection v-if="articles?.length" :grain="grain.has('reads')" aria-labelledby="reads-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="reads-heading" class="text-h2 font-bold">From Keto Mag</h2>
         <NuxtLink to="/articles" class="font-semibold text-avocado underline underline-offset-4">See all articles</NuxtLink>
@@ -89,15 +102,15 @@ useSeoMeta({
           <p v-if="a.dek" class="mt-2 font-sans">{{ a.dek }}</p>
         </li>
       </ul>
-    </section>
+    </HomeSection>
 
     <!-- More recipes -->
-    <section v-if="cover?.more.length" aria-labelledby="more-heading" class="mt-24">
+    <HomeSection v-if="cover?.more.length" :grain="grain.has('more')" aria-labelledby="more-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="more-heading" class="text-h2 font-bold">More top-rated recipes</h2>
         <NuxtLink to="/recipes" class="font-semibold text-avocado underline underline-offset-4">See all recipes</NuxtLink>
       </div>
       <RecipeGrid :recipes="cover.more" :eager="0" class="mt-10" />
-    </section>
+    </HomeSection>
   </div>
 </template>

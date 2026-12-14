@@ -134,6 +134,20 @@ const replays = ref(0)
       </p>
     </ThemeSection>
 
+    <ThemeSection id="texture" title="Wood grain" note="A light texture of long, wavy grain lines, like a pale cutting board. On the home page, the plain sections alternate between Salt and wood grain. Solid colour bands like Takeout stay flat.">
+      <div class="grid gap-6 min-[480px]:grid-cols-2">
+        <div class="border border-stone p-6 py-16">
+          <p class="font-bold">Salt</p>
+          <p class="mt-1 text-meta text-iron/70"><code>bg-salt</code></p>
+        </div>
+        <div class="bg-grain border border-stone p-6 py-16">
+          <p class="font-bold">Wood grain</p>
+          <p class="mt-1 text-meta text-iron/70"><code>bg-grain</code></p>
+        </div>
+      </div>
+      <p class="mt-6 max-w-prose">Use it on the home page only, through <code>&lt;HomeSection grain&gt;</code>. Home sections are full-width bands spaced by their own top and bottom padding, with no margins between them, so the bands meet edge to edge.</p>
+    </ThemeSection>
+
     <ThemeSection id="type" title="Type" note="Merriweather for headings and the wordmark. Bricolage Grotesque for everything else, including the net-carb numerals.">
       <div class="grid gap-10 md:grid-cols-2">
         <div>

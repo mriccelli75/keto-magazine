@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const route = useRoute()
+</script>
+
 <template>
   <div class="flex min-h-dvh flex-col">
     <a
@@ -7,7 +11,7 @@
       Skip to content
     </a>
     <SiteHeader />
-    <main id="main" class="mx-auto w-full max-w-page flex-1 px-5 sm:px-8">
+    <main id="main" class="mx-auto w-full max-w-page flex-1 px-5 sm:px-8" :class="route.meta.flushFooter ? '' : 'pb-24'">
       <slot />
     </main>
     <SiteFooter />
