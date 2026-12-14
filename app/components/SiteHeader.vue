@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
+const saved = useSavedRecipes()
 const panel = ref<{ show: () => void, open: boolean } | null>(null)
 
 function isTyping(el: EventTarget | null) {
@@ -60,6 +61,20 @@ useResizeObserver(header, () => {
               </li>
             </ul>
           </nav>
+
+          <NuxtLink
+            to="/saved"
+            class="relative grid size-11 place-items-center self-center hover:text-avocado"
+            :aria-label="saved.count.value ? `Saved recipes (${saved.count.value})` : 'Saved recipes'"
+            :aria-current="route.path === '/saved' ? 'page' : undefined"
+          >
+            <Icon :name="saved.count.value ? 'heroicons:bookmark-20-solid' : 'heroicons:bookmark'" class="size-6" />
+            <span
+              v-if="saved.count.value"
+              aria-hidden="true"
+              class="absolute top-0.5 right-0 min-w-5 bg-avocado px-1 text-center text-[0.75rem] leading-5 font-bold text-salt tabular-nums"
+            >{{ saved.count.value }}</span>
+          </NuxtLink>
 
           <button
             type="button"

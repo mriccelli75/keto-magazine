@@ -81,15 +81,18 @@ useSeoMeta({
           </div>
         </dl>
 
-        <a
-          v-if="recipeUrl"
-          :href="recipeUrl"
-          rel="noopener"
-          class="mt-8 inline-flex items-center gap-2 bg-avocado px-6 py-3.5 text-ui font-bold text-salt hover:bg-iron"
-        >
-          Get the recipe at {{ sourceName }}
-          <Icon name="heroicons:arrow-right-20-solid" class="size-5 shrink-0" />
-        </a>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            v-if="recipeUrl"
+            :href="recipeUrl"
+            rel="noopener"
+            class="inline-flex items-center gap-2 border-2 border-avocado bg-avocado px-6 py-3 text-ui font-bold text-salt hover:border-iron hover:bg-iron"
+          >
+            Get the recipe at {{ sourceName }}
+            <Icon name="heroicons:arrow-right-20-solid" class="size-5 shrink-0" />
+          </a>
+          <SaveButton :recipe-id="r.id" :title="r.title" variant="page" />
+        </div>
         <p class="mt-4 max-w-md text-meta text-iron/70">
           <template v-if="r.author">Recipe by {{ r.author }}. </template>The ingredients and method are on {{ sourceName }}.
           We link to the original so the cook who wrote it gets the visit.
