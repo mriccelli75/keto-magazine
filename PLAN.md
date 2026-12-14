@@ -421,7 +421,7 @@ Mobile: featured image, then headline, then the meal list as a swipeable strip, 
 |---|---|---|
 | **1. Foundation** | Repo, Nuxt scaffold, Supabase local and remote linked, CLAUDE.md, `.env.example` | `pnpm dev` runs; `supabase db reset` applies the migration |
 | **2. Schema + seed** | First migration, `supabase/seed.sql` with the 5 blog and 5 YouTube sources plus about 20 hand-entered recipes | Studio shows data; generated types compile |
-| **3. Design system** | Tailwind tokens, fonts, layout shell, header and footer, recipe card, net-carb badge | Storybook-style `/dev/components` page looks right on mobile and desktop |
+| **3. Design system** | Tailwind tokens, fonts, layout shell, header and footer, recipe card, net-carb badge | Storybook-style `/theme` page (public, noindex) looks right on mobile and desktop |
 | **4. Pages** | Cover, recipe index and filter, meal pages, recipe detail, videos, articles | All read from Supabase; ISR configured |
 | **5. Scrapers** | `scrape-blogs`, `fetch-youtube`, `rank-and-feature` Edge Functions | Manual `supabase functions serve` run fills local DB |
 | **6. Automation** | pg_cron schedules on remote; `scrape_runs` admin view | A full day passes with new content and no errors |
