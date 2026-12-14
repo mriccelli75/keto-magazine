@@ -146,3 +146,81 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 export function isUuid(v: unknown): v is string {
   return typeof v === 'string' && UUID_RE.test(v)
 }
+
+// Collections ------------------------------------------------------------------------------
+
+export const COLLECTION_LIMITS = {
+  title: 140,
+  slug: 80,
+  dek: 300,
+  intro: 6_000,
+  note: 400,
+  items: 30,
+  /** A roundup of one or two recipes isn't a collection: publishing needs at least this many. */
+  minPublished: 3,
+} as const
+
+export interface CollectionItemInput {
+  recipe_id: string
+  note: string | null
+}
+
+export interface CollectionInput {
+  title: string
+  slug: string
+  dek: string | null
+  intro_md: string
+  ranked: boolean
+  status: ArticleStatus
+  items: CollectionItemInput[]
+}
+
+/** Validates a collection from the editor, including its recipes in order. */
+export function checkCollection(raw: unknown): Checked<CollectionInput> {
+  const errors: Record<string, string> = {}
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
+  const L = COLLECTION_LIMITS
+
+  const title = cleanText(r.title)?.replace(/\s+/g, ' ') ?? ''
+  if (!title) errors.title = 'Add a title.'
+  else if (title.length > L.title) errors.title = `Keep the title under ${L.title} characters.`
+
+  const slug = cleanText(r.slug) ?? ''
+  if (!slug) errors.slug = 'Add a web address.'
+  else if (slug.length > L.slug || !SLUG_RE.test(slug)) errors.slug = 'Use lowercase letters, numbers and single hyphens only.'
+
+  const dek = cleanText(r.dek)?.replace(/\s+/g, ' ') ?? ''
+  if (r.dek !== null && r.dek !== undefined && typeof r.dek !== 'string') errors.dek = 'The standfirst must be text.'
+  else if (dek.length > L.dek) errors.dek = `Keep the standfirst under ${L.dek} characters.`
+
+  const intro = cleanText(r.intro_md) ?? ''
+  if (r.intro_md !== undefined && typeof r.intro_md !== 'string') errors.intro_md = 'The intro must be text.'
+  else if (intro.length > L.intro) errors.intro_md = `Keep the intro under ${L.intro.toLocaleString('en-US')} characters.`
+
+  if (r.ranked !== undefined && typeof r.ranked !== 'boolean') errors.ranked = 'Ranked must be true or false.'
+  const ranked = r.ranked === true
+
+  const status = r.status === 'published' ? 'published' : r.status === 'draft' || r.status === undefined ? 'draft' : null
+  if (!status) errors.status = 'Unknown status.'
+
+  const items: CollectionItemInput[] = []
+  if (!Array.isArray(r.items)) errors.items = 'Recipes must be a list.'
+  else if (r.items.length > L.items) errors.items = `Use at most ${L.items} recipes.`
+  else {
+    for (const entry of r.items) {
+      const e = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>
+      if (!isUuid(e.recipe_id)) { errors.items = 'One of the recipes is not valid. Remove it and add it again.'; break }
+      const id = e.recipe_id.toLowerCase()
+      if (items.some(i => i.recipe_id === id)) { errors.items = 'A recipe is in the list twice.'; break }
+      const note = cleanText(e.note)?.replace(/\s+/g, ' ') ?? ''
+      if (note.length > L.note) { errors.items = `Keep each note under ${L.note} characters.`; break }
+      items.push({ recipe_id: id, note: note || null })
+    }
+    if (!errors.items && status === 'published' && items.length < L.minPublished) {
+      errors.items = `Add at least ${L.minPublished} recipes before publishing.`
+    }
+  }
+
+  if (Object.keys(errors).length) return { ok: false, errors }
+  return { ok: true, value: { title, slug, dek: dek || null, intro_md: intro, ranked, status: status!, items } }
+}

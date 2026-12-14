@@ -2,12 +2,16 @@
 definePageMeta({ flushFooter: true })
 
 // The cover is the page; if videos or articles fail, those sections are left out.
-const [{ data: cover, error: coverError }, { data: videos }, { data: articles }] = await Promise.all([
+const [{ data: cover, error: coverError }, { data: videos }, { data: articles }, { data: collections }] = await Promise.all([
   useCover(),
   useVideos({ limit: 8 }),
   useArticles(4),
+  useCollectionList({ limit: 1, preview: 4, key: 'collections:home' }),
 ])
 useFailOnError(coverError)
+
+// The newest collection, with its first four recipes.
+const collection = computed(() => collections.value?.[0] ?? null)
 
 const story = computed(() => cover.value?.story ?? null)
 const takeoutPicks = computed(() => cover.value?.takeout ?? [])
@@ -18,6 +22,7 @@ const takeoutPicks = computed(() => cover.value?.takeout ?? [])
  */
 const grain = computed(() => {
   const plain = [
+    collection.value?.recipes.length ? 'collection' : null,
     videos.value?.length ? 'watch' : null,
     articles.value?.length ? 'reads' : null,
     cover.value?.more.length ? 'more' : null,
@@ -73,6 +78,25 @@ useSeoMeta({
           <RecipeCard :recipe="t.recipe" tone="inverse" />
         </li>
       </ul>
+    </HomeSection>
+
+    <!-- The newest collection -->
+    <HomeSection v-if="collection?.recipes.length" :grain="grain.has('collection')" aria-labelledby="collection-heading">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="collection-heading" class="text-h2 font-bold">
+          <NuxtLink :to="`/collections/${collection.slug}`" class="decoration-avocado decoration-[3px] underline-offset-[6px] hover:underline">{{ collection.title }}</NuxtLink>
+        </h2>
+        <NuxtLink to="/collections" class="font-semibold text-avocado underline underline-offset-4">See all collections</NuxtLink>
+      </div>
+      <p v-if="collection.dek" class="mt-3 max-w-measure font-sans text-body">{{ collection.dek }}</p>
+      <RecipeGrid :recipes="collection.recipes" :eager="0" class="mt-10" />
+      <NuxtLink
+        v-if="collection.count > collection.recipes.length"
+        :to="`/collections/${collection.slug}`"
+        class="mt-12 inline-block border-2 border-iron px-5 py-3 text-ui font-bold hover:bg-iron hover:text-salt"
+      >
+        See all {{ collection.count }} in this collection
+      </NuxtLink>
     </HomeSection>
 
     <!-- Video rail -->
