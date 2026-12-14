@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkArticle, ilikePattern, imageUrlPrefix, isOwnImageUrl, isUuid, slugify, sniffImage } from '../shared/utils/admin'
+import { checkArticle, checkCollection, ilikePattern, imageUrlPrefix, isOwnImageUrl, isUuid, slugify, sniffImage } from '../shared/utils/admin'
 
 const SB = 'https://abc.supabase.co'
 const IMG = `${imageUrlPrefix(SB)}0b0e6a52-3c1d-4b8e-9f6a-2d1c0e9b7a11.jpg`
@@ -92,5 +92,39 @@ describe('isUuid', () => {
     expect(isUuid('0b0e6a52-3c1d-4b8e-9f6a-2d1c0e9b7a11')).toBe(true)
     expect(isUuid('1')).toBe(false)
     expect(isUuid(null)).toBe(false)
+  })
+})
+
+describe('checkCollection', () => {
+  const rid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+  const base = { title: '  Keto pizza   crusts ', slug: 'keto-pizza-crusts', dek: '', intro_md: 'Why these.', ranked: true, status: 'draft', items: [] as unknown[] }
+
+  it('cleans a valid draft, which may have no recipes yet', () => {
+    const r = checkCollection(base)
+    expect(r).toEqual({ ok: true, value: { title: 'Keto pizza crusts', slug: 'keto-pizza-crusts', dek: null, intro_md: 'Why these.', ranked: true, status: 'draft', items: [] } })
+  })
+
+  it('keeps recipe order and trims notes', () => {
+    const r = checkCollection({ ...base, items: [{ recipe_id: rid(2), note: ' Crispiest. ' }, { recipe_id: rid(1), note: '' }] })
+    expect(r.ok && r.value.items).toEqual([{ recipe_id: rid(2), note: 'Crispiest.' }, { recipe_id: rid(1), note: null }])
+  })
+
+  it('needs enough recipes to publish', () => {
+    const r = checkCollection({ ...base, status: 'published', items: [{ recipe_id: rid(1) }] })
+    expect(r.ok).toBe(false)
+    expect(!r.ok && r.errors.items).toMatch(/at least 3/)
+  })
+
+  it('rejects bad ids, repeats, long notes and a missing title', () => {
+    expect(checkCollection({ ...base, items: [{ recipe_id: 'x' }] }).ok).toBe(false)
+    expect(checkCollection({ ...base, items: [{ recipe_id: rid(1) }, { recipe_id: rid(1) }] }).ok).toBe(false)
+    expect(checkCollection({ ...base, items: [{ recipe_id: rid(1), note: 'a'.repeat(401) }] }).ok).toBe(false)
+    const r = checkCollection({ ...base, title: ' ' })
+    expect(!r.ok && r.errors.title).toBe('Add a title.')
+  })
+
+  it('rejects a non-boolean ranked flag and non-list items', () => {
+    expect(checkCollection({ ...base, ranked: 'yes' }).ok).toBe(false)
+    expect(checkCollection({ ...base, items: 'nope' }).ok).toBe(false)
   })
 })

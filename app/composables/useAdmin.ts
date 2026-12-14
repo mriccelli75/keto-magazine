@@ -32,6 +32,10 @@ export function useAdminArticles() {
   return useFetch('/api/admin/articles', { key: 'admin:articles', server: false })
 }
 
+export function useAdminCollections() {
+  return useFetch('/api/admin/collections', { key: 'admin:collections', server: false })
+}
+
 export function useAdminRecipes(q: Ref<string>) {
   return useFetch('/api/admin/recipes', { key: 'admin:recipes', query: { q: refDebounced(q, 300) }, server: false })
 }
@@ -50,6 +54,11 @@ export const adminApi = {
     form.append('file', file)
     return $fetch<{ url: string }>('/api/admin/uploads', { method: 'POST', body: form })
   },
+  getCollection: (id: string) => $fetch(`/api/admin/collections/${id}`),
+  createCollection: (body: object) => $fetch('/api/admin/collections', { method: 'POST', body }),
+  saveCollection: (id: string, body: object) => $fetch(`/api/admin/collections/${id}`, { method: 'PUT', body }),
+  deleteCollection: (id: string) => $fetch(`/api/admin/collections/${id}`, { method: 'DELETE' }),
+  searchRecipes: (q: string) => $fetch('/api/admin/recipes', { query: { q } }),
   setRecipeHidden: (id: string, hidden: boolean) => $fetch(`/api/admin/recipes/${id}`, { method: 'PATCH', body: { hidden } }),
   setVideoHidden: (id: string, hidden: boolean) => $fetch(`/api/admin/videos/${id}`, { method: 'PATCH', body: { hidden } }),
   pinCover: (recipeId: string) => $fetch('/api/admin/cover', { method: 'POST', body: { recipeId } }),

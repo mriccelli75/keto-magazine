@@ -51,6 +51,46 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"collection_items": {
+                  Row: {
+                    "collection_id": string,"note": string | null,"position": number,"recipe_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "collection_id": string,"note"?: string | null,"position": number,"recipe_id": string
+                  }
+                  Update: {
+                    "collection_id"?: string,"note"?: string | null,"position"?: number,"recipe_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "collection_items_collection_id_fkey"
+      columns: ["collection_id"]
+isOneToOne: false
+      referencedRelation: "collections"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "collection_items_recipe_id_fkey"
+      columns: ["recipe_id"]
+isOneToOne: false
+      referencedRelation: "recipes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"collections": {
+                  Row: {
+                    "dek": string | null,"id": string,"intro_md": string,"published_at": string | null,"ranked": boolean,"slug": string,"status": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dek"?: string | null,"id"?: string,"intro_md"?: string,"published_at"?: string | null,"ranked"?: boolean,"slug": string,"status"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "dek"?: string | null,"id"?: string,"intro_md"?: string,"published_at"?: string | null,"ranked"?: boolean,"slug"?: string,"status"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"features": {
                   Row: {
                     "ends_at": string | null,"id": string,"item_id": string,"item_type": string,"pinned": boolean,"slot": string,"starts_at": string
@@ -203,6 +243,9 @@ isOneToOne: false
                            },
 "recipe_search_doc":
 { Args: { "author": string,"cuisine": Database["public"]['Enums']["cuisine"],"summary": string,"title": string }; Returns: unknown
+                           },
+"save_collection_items":
+{ Args: { "p_collection_id": string,"p_items": Json }; Returns: undefined
                            },
 "search_articles":
 { Args: { "max_results"?: number,"q": string }; Returns: {

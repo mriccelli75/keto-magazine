@@ -6,6 +6,7 @@ const { data: me } = useAdminMe()
 const links = [
   { to: '/admin', label: 'Overview', exact: true },
   { to: '/admin/articles', label: 'Articles' },
+  { to: '/admin/collections', label: 'Collections' },
   { to: '/admin/recipes', label: 'Recipes' },
   { to: '/admin/videos', label: 'Videos' },
 ]

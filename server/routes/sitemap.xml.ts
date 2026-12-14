@@ -5,7 +5,7 @@ import { CUISINES, MEALS } from '~~/app/utils/taxonomy'
  * Every public page. Reads PostgREST with the anon key and no user session, so RLS keeps hidden
  * recipes and draft articles out even when the request comes from a signed-in admin.
  */
-const STATIC_PATHS = ['/', '/recipes', '/takeout', '/videos', '/articles', '/calculator', '/about']
+const STATIC_PATHS = ['/', '/recipes', '/takeout', '/videos', '/articles', '/calculator', '/collections', '/about']
 
 function escapeXml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
@@ -23,11 +23,12 @@ const publicSlugs = defineCachedFunction(async () => {
     timeout: 10_000,
   })
   try {
-    const [recipes, articles] = await Promise.all([
+    const [recipes, articles, collections] = await Promise.all([
       rest('recipes?select=slug,last_seen_at&order=score.desc.nullslast&limit=5000') as Promise<Pick<Tables<'recipes'>, 'slug' | 'last_seen_at'>[]>,
       rest('articles?select=slug,published_at&order=published_at.desc&limit=5000') as Promise<Pick<Tables<'articles'>, 'slug' | 'published_at'>[]>,
+      rest('collections?select=slug,updated_at&order=published_at.desc&limit=5000') as Promise<Pick<Tables<'collections'>, 'slug' | 'updated_at'>[]>,
     ])
-    return { recipes, articles }
+    return { recipes, articles, collections }
   }
   catch (err) {
     console.error('[sitemap] query failed', (err as { statusCode?: number }).statusCode ?? '')
@@ -37,7 +38,7 @@ const publicSlugs = defineCachedFunction(async () => {
 
 export default defineEventHandler(async (event) => {
   const origin = siteUrl(event)
-  const { recipes, articles } = await publicSlugs()
+  const { recipes, articles, collections } = await publicSlugs()
 
   const entries: { path: string, lastmod: string | null }[] = [
     ...STATIC_PATHS.map(path => ({ path, lastmod: null })),
@@ -45,6 +46,7 @@ export default defineEventHandler(async (event) => {
     ...CUISINES.map(c => ({ path: `/cuisine/${c.value}`, lastmod: null })),
     ...recipes.map(r => ({ path: `/recipes/r/${encodeURIComponent(r.slug)}`, lastmod: day(r.last_seen_at) })),
     ...articles.map(a => ({ path: `/articles/${encodeURIComponent(a.slug)}`, lastmod: day(a.published_at) })),
+    ...collections.map(c => ({ path: `/collections/${encodeURIComponent(c.slug)}`, lastmod: day(c.updated_at) })),
   ]
 
   setHeader(event, 'Content-Type', 'application/xml; charset=utf-8')

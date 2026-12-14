@@ -40,6 +40,8 @@ export default defineNuxtConfig({
     '/takeout': { isr: 3600 },
     '/videos': { isr: { expiration: 3600, allowQuery: ['sort'] } },
     '/articles': { isr: 3600 },
+    '/collections': { isr: 3600 },
+    '/collections/**': { isr: 3600 },
     '/articles/**': { isr: 3600 },
     '/about': { isr: 86400 },
     // Rendered for each request: a cache keyed on free-text searches would rarely be reused.
