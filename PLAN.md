@@ -382,7 +382,7 @@ Store the key in **Supabase Vault**, not inline. Schedule `fetch-youtube` at 6:1
 | Chili | `#C23B2A` | Sparingly: the Takeout, Made Keto column (chinese, mexican, italian) |
 | Stone | `#D9DCD6` | Dividers, inactive filters |
 
-**Texture:** paper grain (`bg-paper`), a light speckle and mottle in Cast Iron at a few percent opacity, like uncoated magazine paper. Home page only: the plain sections alternate between Salt and paper grain. Solid colour bands stay flat.
+**Texture:** wood grain (`bg-grain`): long, wavy grain lines and short fibres in Cast Iron at a few percent opacity, like a pale cutting board. Home page only: the plain sections alternate between Salt and wood grain, and solid colour bands stay flat. Home sections are full-width bands spaced by their own top and bottom padding, with no margins, so they meet edge to edge and the last one meets the footer.
 
 **Type:**
 - Headings: **Merriweather** (variable weight), for every heading and the wordmark. Lightly tracked; extra-bold for the cover and page titles.

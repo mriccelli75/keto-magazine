@@ -1,15 +1,16 @@
 <script setup lang="ts">
 /**
- * A plain home-page section. With `paper`, it becomes an edge-to-edge band with the paper-grain
- * texture, and its content sits in the page container. Attributes (aria-labelledby, margins) go on
- * the <section>.
+ * One home-page section: an edge-to-edge band whose content sits in the page container. Sections
+ * are spaced by their own top and bottom padding, never by margins, so bands meet with no gap.
+ * `grain` gives the band the wood-grain texture. Other attributes (aria-labelledby, a solid
+ * background such as bg-chili) go on the <section>.
  */
-defineProps<{ paper?: boolean }>()
+defineProps<{ grain?: boolean }>()
 </script>
 
 <template>
-  <section :class="paper && 'full-bleed bg-paper'">
-    <div :class="paper && 'mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-20'">
+  <section class="full-bleed" :class="grain && 'bg-grain'">
+    <div class="mx-auto max-w-page px-5 py-12 sm:px-8 sm:py-16">
       <slot />
     </div>
   </section>
