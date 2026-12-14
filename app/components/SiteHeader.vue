@@ -40,13 +40,13 @@ useResizeObserver(header, () => {
       >
         <NuxtLink
           to="/"
-          class="font-display leading-none font-black tracking-[-0.02em]"
+          class="font-display leading-none font-black tracking-[-0.02em] whitespace-nowrap"
           :class="stuck ? 'text-[1.5rem] sm:text-[1.75rem]' : 'text-[2rem] sm:text-[2.5rem]'"
         >
           Keto Mag
         </NuxtLink>
 
-        <div class="flex items-center gap-1 sm:gap-3">
+        <div class="flex items-center gap-0.5 sm:gap-3">
           <nav aria-label="Main" class="hidden sm:block">
             <ul class="-mx-2 flex flex-wrap">
               <li v-for="link in MAIN_LINKS" :key="link.to">
@@ -62,18 +62,20 @@ useResizeObserver(header, () => {
             </ul>
           </nav>
 
+          <!-- Outside the main nav so it shows at every width. Reads as "Saved recipes (3)". -->
           <NuxtLink
             to="/saved"
-            class="relative grid size-11 place-items-center self-center hover:text-avocado"
-            :aria-label="saved.count.value ? `Saved recipes (${saved.count.value})` : 'Saved recipes'"
+            class="group flex items-center gap-1.5 px-1 py-2 text-ui font-semibold sm:px-2"
             :aria-current="route.path === '/saved' ? 'page' : undefined"
           >
-            <Icon :name="saved.count.value ? 'heroicons:bookmark-20-solid' : 'heroicons:bookmark'" class="size-6" />
+            <span
+              class="decoration-avocado decoration-[3px] underline-offset-[6px] group-hover:underline"
+              :class="{ underline: route.path === '/saved' }"
+            >Saved<span class="sr-only"> recipes</span></span>
             <span
               v-if="saved.count.value"
-              aria-hidden="true"
-              class="absolute top-0.5 right-0 min-w-5 bg-avocado px-1 text-center text-[0.75rem] leading-5 font-bold text-salt tabular-nums"
-            >{{ saved.count.value }}</span>
+              class="min-w-5 bg-avocado px-1 text-center text-[0.75rem] leading-5 font-bold text-salt tabular-nums"
+            ><span class="sr-only">(</span>{{ saved.count.value }}<span class="sr-only">)</span></span>
           </NuxtLink>
 
           <button
