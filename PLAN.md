@@ -382,6 +382,8 @@ Store the key in **Supabase Vault**, not inline. Schedule `fetch-youtube` at 6:1
 | Chili | `#C23B2A` | Sparingly: the Takeout, Made Keto column (chinese, mexican, italian) |
 | Stone | `#D9DCD6` | Dividers, inactive filters |
 
+**Texture:** paper grain (`bg-paper`), a light speckle and mottle in Cast Iron at a few percent opacity, like uncoated magazine paper. Home page only: the plain sections alternate between Salt and paper grain. Solid colour bands stay flat.
+
 **Type:**
 - Headings: **Merriweather** (variable weight), for every heading and the wordmark. Lightly tracked; extra-bold for the cover and page titles.
 - Reading, UI and meta: **Bricolage Grotesque**. Paragraphs at 19px / 1.55 line-height, with measure capped at about 68 characters for articles. The net-carb numerals stay in Bricolage.
