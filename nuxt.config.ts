@@ -18,6 +18,9 @@ export default defineNuxtConfig({
     serverBundle: { collections: ['heroicons'] },
     clientBundle: { scan: true },
     fallbackToApi: false,
+    // Put the icon CSS in Tailwind's base layer. Unlayered, its `width/height: 1em` beats every
+    // layered utility, so size-* classes on <Icon> were ignored and icons rendered at text size.
+    cssLayer: 'base',
   },
   fonts: {
     families: [
