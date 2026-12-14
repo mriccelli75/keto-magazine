@@ -134,6 +134,20 @@ const replays = ref(0)
       </p>
     </ThemeSection>
 
+    <ThemeSection id="texture" title="Paper grain" note="A light texture, like uncoated magazine paper. On the home page, the plain sections alternate between Salt and paper grain. Solid colour bands like Takeout stay flat.">
+      <div class="grid gap-6 min-[480px]:grid-cols-2">
+        <div class="border border-stone p-6">
+          <p class="font-bold">Salt</p>
+          <p class="mt-1 text-meta text-iron/70"><code>bg-salt</code></p>
+        </div>
+        <div class="bg-paper border border-stone p-6">
+          <p class="font-bold">Paper grain</p>
+          <p class="mt-1 text-meta text-iron/70"><code>bg-paper</code>, on a <code>full-bleed</code> band</p>
+        </div>
+      </div>
+      <p class="mt-6 max-w-prose">Use it on the home page only. Wrap the section in <code>&lt;HomeSection paper&gt;</code>, which adds the full-width band and page padding.</p>
+    </ThemeSection>
+
     <ThemeSection id="type" title="Type" note="Merriweather for headings and the wordmark. Bricolage Grotesque for everything else, including the net-carb numerals.">
       <div class="grid gap-10 md:grid-cols-2">
         <div>

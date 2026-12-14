@@ -10,6 +10,19 @@ useFailOnError(coverError)
 const story = computed(() => cover.value?.story ?? null)
 const takeoutPicks = computed(() => cover.value?.takeout ?? [])
 
+/**
+ * Plain sections alternate between Salt and the paper-grain texture, counting only the sections
+ * that render. The cover is first and stays plain; the Chili Takeout band isn't counted.
+ */
+const paper = computed(() => {
+  const plain = [
+    videos.value?.length ? 'watch' : null,
+    articles.value?.length ? 'reads' : null,
+    cover.value?.more.length ? 'more' : null,
+  ].filter(Boolean)
+  return new Set(plain.filter((_, i) => i % 2 === 0))
+})
+
 useSeoMeta({
   title: '',
   description: 'The best-rated keto recipes on the web, picked daily, with net carbs up front. Plus Takeout, Made Keto: Chinese, Italian and Mexican favourites.',
@@ -63,7 +76,7 @@ useSeoMeta({
     </section>
 
     <!-- Video rail -->
-    <section v-if="videos?.length" aria-labelledby="watch-heading" class="mt-24">
+    <HomeSection v-if="videos?.length" :paper="paper.has('watch')" aria-labelledby="watch-heading" class="mt-24">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="watch-heading" class="text-h2 font-bold">Watch</h2>
         <NuxtLink to="/videos" class="font-semibold text-avocado underline underline-offset-4">See all videos</NuxtLink>
@@ -73,10 +86,10 @@ useSeoMeta({
           <VideoCard :video="v" />
         </li>
       </ul>
-    </section>
+    </HomeSection>
 
     <!-- Our articles, when there are any -->
-    <section v-if="articles?.length" aria-labelledby="reads-heading" class="mt-24">
+    <HomeSection v-if="articles?.length" :paper="paper.has('reads')" aria-labelledby="reads-heading" class="mt-24">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="reads-heading" class="text-h2 font-bold">From Keto Mag</h2>
         <NuxtLink to="/articles" class="font-semibold text-avocado underline underline-offset-4">See all articles</NuxtLink>
@@ -89,15 +102,15 @@ useSeoMeta({
           <p v-if="a.dek" class="mt-2 font-sans">{{ a.dek }}</p>
         </li>
       </ul>
-    </section>
+    </HomeSection>
 
     <!-- More recipes -->
-    <section v-if="cover?.more.length" aria-labelledby="more-heading" class="mt-24">
+    <HomeSection v-if="cover?.more.length" :paper="paper.has('more')" aria-labelledby="more-heading" class="mt-24">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="more-heading" class="text-h2 font-bold">More top-rated recipes</h2>
         <NuxtLink to="/recipes" class="font-semibold text-avocado underline underline-offset-4">See all recipes</NuxtLink>
       </div>
       <RecipeGrid :recipes="cover.more" :eager="0" class="mt-10" />
-    </section>
+    </HomeSection>
   </div>
 </template>
