@@ -35,6 +35,9 @@ const inverse = computed(() => props.tone === 'inverse')
       >
     </div>
 
+    <!-- Above the card-wide link (z-10), so tapping it saves rather than opens the recipe. -->
+    <SaveButton :recipe-id="recipe.id" :title="recipe.title" class="absolute top-2 right-2 z-10" />
+
     <!-- Pulled up so it straddles the photo's bottom edge, flush with the text column. -->
     <NetCarbBadge :grams="recipe.net_carbs_g" class="relative -mt-9 self-start" />
 
