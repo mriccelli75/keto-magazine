@@ -44,6 +44,8 @@ export default defineNuxtConfig({
     // The calculator is a static shell; meals live in the browser (and in ?m= share links,
     // which are read on the client, so the query string never changes the HTML).
     '/calculator': { isr: 86400 },
+    // The design system page: public, but kept out of search results.
+    '/theme': { isr: 86400, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     // Private pages render in the browser only, so no admin HTML is ever cached or server-rendered.
     '/admin/**': { ssr: false },
     '/admin': { ssr: false },

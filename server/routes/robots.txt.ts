@@ -1,4 +1,5 @@
-// Crawlers may read the magazine. Plumbing, the admin area and the dev page stay out.
+// Crawlers may read the magazine. Plumbing and the admin area stay out.
+// /theme isn't listed: crawlers must fetch it to see its noindex.
 export default defineEventHandler((event) => {
   setHeader(event, 'Content-Type', 'text/plain; charset=utf-8')
   setHeader(event, 'Cache-Control', 'public, max-age=3600, s-maxage=86400')
@@ -8,7 +9,6 @@ export default defineEventHandler((event) => {
     'Disallow: /admin',
     'Disallow: /login',
     'Disallow: /confirm',
-    'Disallow: /dev/',
     '',
     `Sitemap: ${siteUrl(event)}/sitemap.xml`,
     '',
