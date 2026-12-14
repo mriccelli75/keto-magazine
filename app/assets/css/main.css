@@ -68,6 +68,12 @@
     text-wrap: pretty;
   }
 
+  /* Tailwind v4 leaves buttons with the default arrow cursor. Show a pointer on anything clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   /* Visible keyboard focus everywhere. */
   :focus-visible {
     outline: 3px solid var(--color-avocado);
