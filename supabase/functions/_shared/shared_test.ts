@@ -105,6 +105,17 @@ Deno.test('isRecipeVideo keeps dishes and drops vlogs', () => {
   assert(!isRecipeVideo('FINALLY! No More Keto Aftertaste!!!'))
   assert(!isRecipeVideo('Is Tagatose the BEST Keto Sweetener? My Honest Test!'))
   assert(!isRecipeVideo('Victoria’s Keto Flour Bakes Like REAL Flour! | Dare to Dream'))
+  // Titles that got past the filter when we widened the search (December 2026)
+  assert(!isRecipeVideo('What We Eat In a Day | Should You Give Out Candy on Halloween?'))
+  assert(!isRecipeVideo('5 Tortillas To Stop Buying Now!'))
+  assert(!isRecipeVideo('THE SOUP THAT HELPS YOU LOSE FAT! 👀'))
+  assert(!isRecipeVideo('Let’s butcher and eat this chicken'))
+  assert(!isRecipeVideo('Lions Mane Mushroom and my epilepsy "my experience"'))
+  // ...while real recipes from the same run still pass
+  assert(isRecipeVideo('About That "NEW" FATHEAD Dough 🍕 An "Accidental Discovery” in 2025?'))
+  assert(isRecipeVideo('I FINALLY Made This VIRAL KETO PIZZA! 🥦🍕 Broccoli Crust Pizza'))
+  assert(isRecipeVideo('Soft & Flexible Almond Flour Tortillas 🌮 Keto & Gluten-Free'))
+  assert(isRecipeVideo('Keto Southern Biscuits! EASY! Plus, Sausage, Egg and Cheese Biscuits!'))
 })
 
 Deno.test('summaries are built from metadata', () => {
