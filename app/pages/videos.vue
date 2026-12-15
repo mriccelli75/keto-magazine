@@ -30,17 +30,6 @@ async function showMore() {
   if (item instanceof HTMLElement) item.focus({ preventScroll: true })
 }
 
-/** Scroll back up and put focus on the page heading, so the next Tab reaches the sort options. */
-function backToTop() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
-  const heading = document.querySelector<HTMLElement>('main h1')
-  if (heading) {
-    heading.setAttribute('tabindex', '-1')
-    heading.focus({ preventScroll: true })
-  }
-}
-
 useSeoMeta({
   title: 'Keto recipe videos',
   description: 'Keto recipe videos from the cooks we trust, with pizza, tortillas, enchiladas and takeout favourites.',
@@ -74,11 +63,13 @@ useSeoMeta({
           {{ loading ? 'Loading videos…' : 'Load more videos' }}
         </button>
         <p role="status" class="text-meta text-iron/70">Showing {{ videos.length }} of {{ total }} videos</p>
-        <button v-if="videos.length > VIDEO_PAGE_SIZE" type="button" class="text-ui font-semibold underline underline-offset-4" @click="backToTop">Back to top</button>
       </div>
       <p v-if="loadFailed" role="alert" class="mt-4 text-ui text-iron">
         More videos could not be loaded. Check your connection and press “Load more videos” again.
       </p>
+
+      <!-- Only once there's more than one batch to scroll through. -->
+      <BackToTop v-if="videos.length > VIDEO_PAGE_SIZE" />
     </template>
     <p v-else class="mt-10 text-iron/70">No videos yet. New ones are added every morning.</p>
   </div>
