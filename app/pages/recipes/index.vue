@@ -8,7 +8,7 @@ useFailOnError(error)
 
 useSeoMeta({
   title: 'Keto recipes',
-  description: 'Top-rated keto recipes from around the web, with net carbs up front. Filter by meal, cuisine, carbs and time.',
+  description: 'Top-rated keto recipes from around the web, with net carbs up front. Filter by meal, dish, protein, cuisine, carbs and time.',
 })
 </script>
 

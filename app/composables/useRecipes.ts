@@ -47,6 +47,8 @@ export function useRecipeSearch(filters: MaybeRefOrGetter<RecipeFilters>) {
 
       if (f.meal) query = query.contains('meal_types', [f.meal])
       if (f.cuisine) query = query.eq('cuisine', f.cuisine)
+      if (f.dish) query = query.contains('dishes', [f.dish])
+      if (f.protein) query = query.contains('proteins', [f.protein])
       if (f.maxCarbs !== null) query = query.lte('net_carbs_g', f.maxCarbs)
       if (f.maxTime !== null) query = query.lte('total_time_min', f.maxTime)
 

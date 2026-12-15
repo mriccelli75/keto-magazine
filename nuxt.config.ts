@@ -2,7 +2,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 // Keep in step with RECIPE_QUERY_KEYS in app/utils/taxonomy.ts.
-const recipeQuery = ['cuisine', 'carbs', 'time', 'sort', 'page'] as const
+const recipeQuery = ['cuisine', 'dish', 'protein', 'carbs', 'time', 'sort', 'page'] as const
 
 export default defineNuxtConfig({
   modules: ['@nuxtjs/supabase', '@nuxt/image', '@nuxt/fonts', '@vueuse/nuxt/module', '@nuxt/icon/module'],
