@@ -1,11 +1,13 @@
 /**
  * fetch-youtube (PLAN.md §6.2): new recipe videos from the YouTube Data API, never by scraping.
  *
- *   * The latest uploads of each active YouTube source (1 unit each).
- *   * The most-viewed keto videos per meal from the last 30 days (100 units per search).
+ *   * The latest 50 uploads of each active YouTube source (1 unit each). Our channels post
+ *     mostly Shorts and vlogs now, so their recipe videos sit further back than the last 25.
+ *   * Keto videos from the last 90 days for each meal and for the dishes the site features
+ *     (pizza, pasta, Chinese, Mexican...), 25 results each (100 units per search).
  *   * Fresh view and like counts for the videos we already show (1 unit per 50).
  *
- * About 510 of the 10,000 daily quota units. Videos from our own channels need to look like
+ * About 1,420 of the 10,000 daily quota units. Videos from our own channels need to look like
  * recipes (KetoConnect also posts vlogs). Search results from other channels must also say
  * "keto" in the title and have 20,000+ views. Shorts and videos under three minutes are left out.
  * Existing rows only get their numbers refreshed; their meal type, cuisine and hidden flag stay.
@@ -14,7 +16,15 @@ import { classifyCuisine, classifyMeals, isRecipeVideo } from '../_shared/classi
 import { createYouTube, type VideoInfo } from '../_shared/youtube.ts'
 import { adminClient, env, errorMessage, json, rejectUnlessCron, startRun } from '../_shared/runtime.ts'
 
-const SEARCHES = ['keto breakfast recipe', 'keto lunch recipe', 'keto snack recipe', 'keto dinner recipe', 'keto dessert recipe']
+const SEARCHES = [
+  // One per meal
+  'keto breakfast recipe', 'keto lunch recipe', 'keto snack recipe', 'keto dinner recipe', 'keto dessert recipe',
+  // The editorial favourites (CLAUDE.md): Italian, Chinese, Mexican and Chipotle
+  'keto pizza recipe', 'keto pasta recipe', 'keto lasagna', 'keto fried rice', 'keto chinese food',
+  'keto orange chicken', 'keto mexican recipe', 'keto tacos', 'keto chipotle bowl',
+]
+const UPLOADS_PER_CHANNEL = 50
+const SEARCH_DAYS = 90
 const MIN_MINUTES = 3
 const MIN_SEARCH_VIEWS = 20_000
 
@@ -44,12 +54,12 @@ Deno.serve(async (req) => {
     const fromSearch = new Set<string>()
     for (const channelId of sourceByChannel.keys()) {
       try {
-        for (const id of await yt.latestUploads(channelId)) ids.add(id)
+        for (const id of await yt.latestUploads(channelId, UPLOADS_PER_CHANNEL)) ids.add(id)
       } catch (e) {
         run.errors.push({ url: `youtube channel ${channelId}`, message: errorMessage(e) })
       }
     }
-    const after = new Date(Date.now() - 30 * 86_400_000)
+    const after = new Date(Date.now() - SEARCH_DAYS * 86_400_000)
     for (const q of SEARCHES) {
       try {
         for (const id of await yt.search(q, after)) {

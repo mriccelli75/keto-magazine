@@ -74,10 +74,13 @@ export function createYouTube(apiKey: string) {
       return (r.items ?? []).map(i => i.contentDetails?.videoId).filter((v): v is string => !!v)
     },
 
-    /** Most-viewed videos for a query published since `after`. 100 units. */
-    async search(q: string, after: Date, max = 10): Promise<string[]> {
+    /**
+     * Videos for a query published since `after`. 100 units. 'relevance' (YouTube's default)
+     * surfaces good matches; 'viewCount' mostly returns clickbait and off-topic hits for broad terms.
+     */
+    async search(q: string, after: Date, opts: { max?: number, order?: 'relevance' | 'viewCount' } = {}): Promise<string[]> {
       const r = await get<{ items?: { id?: { videoId?: string } }[] }>('search', {
-        part: 'id', type: 'video', q, order: 'viewCount', maxResults: String(max),
+        part: 'id', type: 'video', q, order: opts.order ?? 'relevance', maxResults: String(opts.max ?? 25),
         publishedAfter: after.toISOString(), relevanceLanguage: 'en', videoDuration: 'medium',
         safeSearch: 'strict', videoEmbeddable: 'true',
       })
