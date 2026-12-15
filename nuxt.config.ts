@@ -38,7 +38,7 @@ export default defineNuxtConfig({
     '/recipes/**': { isr: { expiration: 3600, allowQuery: [...recipeQuery] } },
     '/cuisine/**': { isr: { expiration: 3600, allowQuery: [...recipeQuery] } },
     '/takeout': { isr: 3600 },
-    '/videos': { isr: { expiration: 3600, allowQuery: ['sort'] } },
+    '/videos': { isr: { expiration: 3600, allowQuery: ['sort', 'show'] } },
     '/articles': { isr: 3600 },
     '/collections': { isr: 3600 },
     '/collections/**': { isr: 3600 },
