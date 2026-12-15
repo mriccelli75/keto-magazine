@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { VIDEO_PAGE_SIZE, type VideoSort } from '~/composables/useVideos'
+import type { VideoSort } from '~/composables/useVideos'
 
 const route = useRoute()
+const router = useRouter()
 const sort = computed<VideoSort>(() => (route.query.sort === 'new' ? 'new' : 'top'))
-const { first, videos, total, hasMore, loading, loadFailed, loadMore } = useVideoFeed(sort)
-const { error } = await first
+const show = computed(() => parseVideoShow(route.query.show))
+const { feed, videos, total, hasMore, loading, loadFailed, loadMore } = useVideoFeed(sort, show)
+const { error } = await feed
 useFailOnError(error)
 
 const options = computed(() => [
@@ -19,6 +21,10 @@ async function showMore() {
   const firstNew = videos.value.length
   const added = await loadMore()
   if (!added) return
+  // Record the count so Back (or a shared link) returns to the same spot. Replace, not push:
+  // each press shouldn't add a history entry.
+  const count = videos.value.length
+  await router.replace({ query: { ...route.query, show: count > VIDEO_PAGE_SIZE ? String(count) : undefined } })
   await nextTick()
   const item = list.value?.children[firstNew]
   if (item instanceof HTMLElement) item.focus({ preventScroll: true })
