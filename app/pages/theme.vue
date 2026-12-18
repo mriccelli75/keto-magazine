@@ -50,7 +50,7 @@ const SCALE = [
 ]
 
 const WEIGHTS = {
-  display: [300, 400, 700, 900],
+  display: [600, 700, 800],
   sans: [200, 400, 600, 800],
 }
 
@@ -134,30 +134,27 @@ const replays = ref(0)
       </p>
     </ThemeSection>
 
-    <ThemeSection id="texture" title="Wood grain" note="A light texture of long, wavy grain lines, like a pale cutting board. On the home page, the plain sections alternate between Salt and wood grain. Solid colour bands like Takeout stay flat.">
-      <div class="grid gap-6 min-[480px]:grid-cols-2">
-        <div class="border border-stone p-6 py-16">
-          <p class="font-bold">Salt</p>
-          <p class="mt-1 text-meta text-iron/70"><code>bg-salt</code></p>
-        </div>
-        <div class="bg-grain border border-stone p-6 py-16">
-          <p class="font-bold">Wood grain</p>
-          <p class="mt-1 text-meta text-iron/70"><code>bg-grain</code></p>
-        </div>
+    <ThemeSection id="sections" title="Home sections" note="Home sections are full-width bands spaced by their own top and bottom padding, with no margins between them. Plain sections sit on Salt; two in a row are split by a Stone rule inside the page container. Solid colour bands like Takeout use HomeSection band.">
+      <div class="border-b border-stone pb-10">
+        <p class="font-bold">A plain section</p>
+        <p class="mt-1 text-meta text-iron/70"><code>&lt;HomeSection&gt;</code></p>
       </div>
-      <p class="mt-6 max-w-prose">Use it on the home page only, through <code>&lt;HomeSection grain&gt;</code>. Home sections are full-width bands spaced by their own top and bottom padding, with no margins between them, so the bands meet edge to edge.</p>
+      <div class="pt-10">
+        <p class="font-bold">The next plain section</p>
+        <p class="mt-1 text-meta text-iron/70">Split by a 1px Stone rule</p>
+      </div>
     </ThemeSection>
 
-    <ThemeSection id="type" title="Type" note="Merriweather for headings and the wordmark. Bricolage Grotesque for everything else, including the net-carb numerals.">
+    <ThemeSection id="type" title="Type" note="Bricolage Grotesque for everything: headings, the wordmark, reading text, UI and the net-carb numerals. Headings are the same family at heavy weights; its optical-size axis switches to the tighter display cut at large sizes on its own.">
       <div class="grid gap-10 md:grid-cols-2">
         <div>
-          <p class="text-meta text-iron/70"><code>font-display</code>, Merriweather</p>
+          <p class="text-meta text-iron/70"><code>font-display</code>, Bricolage Grotesque at heading sizes</p>
           <ul class="mt-3 space-y-1 font-display text-h3">
             <li v-for="w in WEIGHTS.display" :key="w" :style="{ fontWeight: w }">Carnitas {{ w }}</li>
           </ul>
         </div>
         <div>
-          <p class="text-meta text-iron/70"><code>font-sans</code>, Bricolage Grotesque</p>
+          <p class="text-meta text-iron/70"><code>font-sans</code>, Bricolage Grotesque at text sizes</p>
           <ul class="mt-3 space-y-1 font-sans text-h3">
             <li v-for="w in WEIGHTS.sans" :key="w" :style="{ fontWeight: w }">Carnitas {{ w }}</li>
           </ul>

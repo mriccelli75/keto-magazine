@@ -24,9 +24,9 @@ export default defineNuxtConfig({
   },
   fonts: {
     families: [
-      // Variable fonts: one file covers the whole weight range.
-      { name: 'Bricolage Grotesque', provider: 'google', weights: ['200 800'] },
-      { name: 'Merriweather', provider: 'google', weights: ['300 900'] },
+      // One variable family for everything. The opsz axis lets headings use Bricolage's display
+      // cut automatically (font-optical-sizing: auto) while body text keeps the text cut.
+      { name: 'Bricolage Grotesque', provider: 'google', weights: ['200 800'], variableAxis: { opsz: [{ min: 12, max: 96 }] } },
     ],
   },
   // ISR on Vercel: pages are cached and refreshed in the background, so they stay fast

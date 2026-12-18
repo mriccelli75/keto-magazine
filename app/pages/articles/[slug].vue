@@ -54,7 +54,7 @@ useHead({
 </template>
 
 <style scoped>
-/* Typography plugin, tuned to the tokens: Bricolage body, Merriweather headings, Avocado links. */
+/* Typography plugin, tuned to the tokens: Bricolage body and headings, Avocado links. */
 .article-body {
   --tw-prose-body: var(--color-iron);
   --tw-prose-headings: var(--color-iron);
