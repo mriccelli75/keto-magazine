@@ -15,7 +15,6 @@ const props = defineProps<{
 const r = computed(() => props.entry.recipe)
 const url = computed(() => safeExternalUrl(r.value.url))
 const sourceName = computed(() => r.value.source?.name ?? (url.value ? new URL(url.value).hostname.replace(/^www\./, '') : null))
-const time = computed(() => formatMinutes(r.value.total_time_min))
 const rating = computed(() => {
   const { rating, review_count } = r.value
   if (rating === null || review_count === 0) return null
@@ -48,12 +47,10 @@ const rating = computed(() => {
         <NuxtLink :to="`/recipes/r/${r.slug}`" class="decoration-avocado decoration-2 underline-offset-4 hover:underline">{{ r.title }}</NuxtLink>
       </h2>
 
-      <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta text-iron/70">
+      <RecipeTime :minutes="r.total_time_min" class="mt-2" />
+
+      <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-meta text-iron/70">
         <span v-if="sourceName">From {{ sourceName }}<template v-if="r.author">, by {{ r.author }}</template></span>
-        <span v-if="time" class="inline-flex items-center gap-1">
-          <Icon name="heroicons:clock-16-solid" class="size-4 shrink-0" />
-          {{ time }}
-        </span>
         <span v-if="rating">
           <span class="sr-only">Rated {{ rating.value }} out of 5 from {{ rating.count }} reviews</span>
           <span aria-hidden="true" class="inline-flex items-center gap-1">

@@ -47,7 +47,7 @@ useResizeObserver(header, () => {
         </NuxtLink>
 
         <div class="flex items-center gap-0.5 sm:gap-3">
-          <nav aria-label="Main" class="hidden sm:block">
+          <nav aria-label="Main" class="hidden lg:block">
             <ul class="-mx-2 flex flex-wrap">
               <li v-for="link in MAIN_LINKS" :key="link.to">
                 <NuxtLink
@@ -90,7 +90,7 @@ useResizeObserver(header, () => {
             <Icon name="heroicons:magnifying-glass-20-solid" class="size-6" />
           </button>
 
-          <MobileMenu class="sm:hidden" />
+          <MobileMenu class="lg:hidden" />
         </div>
       </div>
 
