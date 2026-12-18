@@ -10,7 +10,6 @@ const props = withDefaults(defineProps<{
   headingLevel?: 'h2' | 'h3'
 }>(), { tone: 'default', headingLevel: 'h3' })
 
-const time = computed(() => formatMinutes(props.recipe.total_time_min))
 const rating = computed(() => {
   const { rating, review_count } = props.recipe
   if (rating === null || review_count === 0) return null
@@ -51,12 +50,10 @@ const inverse = computed(() => props.tone === 'inverse')
       </NuxtLink>
     </component>
 
-    <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-meta" :class="inverse ? 'text-salt' : 'text-iron/70'">
+    <RecipeTime :minutes="recipe.total_time_min" :inverse="inverse" class="mt-1.5" />
+
+    <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-meta" :class="inverse ? 'text-salt' : 'text-iron/70'">
       <span v-if="recipe.source">{{ recipe.source.name }}</span>
-      <span v-if="time" class="inline-flex items-center gap-1">
-        <Icon name="heroicons:clock-16-solid" class="size-4 shrink-0" />
-        {{ time }}
-      </span>
       <span v-if="rating">
         <span class="sr-only">Rated {{ rating.value }} out of 5 from {{ rating.count }} reviews</span>
         <!-- The star stays Iron (Salt on a band): Yolk is reserved for net carbs. -->

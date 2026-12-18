@@ -5,6 +5,7 @@ export const MAIN_LINKS = [
   { to: '/videos', label: 'Videos', section: ['/videos'] },
   { to: '/articles', label: 'Articles', section: ['/articles'] },
   { to: '/calculator', label: 'Calculator', section: ['/calculator'] },
+  { to: '/about', label: 'About', section: ['/about'] },
 ] as const
 
 /** True when `path` is one of the section's pages, not only its landing page. */
