@@ -16,20 +16,6 @@ const collection = computed(() => collections.value?.[0] ?? null)
 const story = computed(() => cover.value?.story ?? null)
 const takeoutPicks = computed(() => cover.value?.takeout ?? [])
 
-/**
- * Plain sections alternate between Salt and the wood-grain texture, counting only the sections
- * that render. The cover is first and stays plain; the Chili Takeout band isn't counted.
- */
-const grain = computed(() => {
-  const plain = [
-    collection.value?.recipes.length ? 'collection' : null,
-    videos.value?.length ? 'watch' : null,
-    articles.value?.length ? 'reads' : null,
-    cover.value?.more.length ? 'more' : null,
-  ].filter(Boolean)
-  return new Set(plain.filter((_, i) => i % 2 === 0))
-})
-
 useSeoMeta({
   title: '',
   description: 'The best-rated keto recipes on the web, picked daily, with net carbs up front. Plus Takeout, Made Keto: Chinese, Italian and Mexican favourites.',
@@ -54,7 +40,7 @@ useSeoMeta({
           >
         </div>
         <NetCarbBadge :grams="story.net_carbs_g" size="lg" class="relative -mt-14 self-start" />
-        <h1 class="animate-cover-in mt-5 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.015em] sm:text-[3.75rem] xl:text-cover">
+        <h1 class="animate-cover-in mt-5 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-[3.75rem] xl:text-cover">
           <NuxtLink :to="`/recipes/r/${story.slug}`" class="decoration-avocado decoration-4 underline-offset-8 group-hover:underline after:absolute after:inset-0">
             {{ story.title }}
           </NuxtLink>
@@ -67,7 +53,7 @@ useSeoMeta({
     </div>
 
     <!-- Takeout, made keto: full-bleed Chili band -->
-    <HomeSection v-if="takeoutPicks.length" aria-labelledby="takeout-heading" class="bg-chili text-salt">
+    <HomeSection v-if="takeoutPicks.length" band aria-labelledby="takeout-heading" class="bg-chili text-salt">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="takeout-heading" class="text-[2.25rem] leading-none font-extrabold sm:text-h1">Takeout, made keto</h2>
         <NuxtLink to="/takeout" class="font-semibold underline underline-offset-4">See all takeout recipes</NuxtLink>
@@ -81,7 +67,7 @@ useSeoMeta({
     </HomeSection>
 
     <!-- The newest collection -->
-    <HomeSection v-if="collection?.recipes.length" :grain="grain.has('collection')" aria-labelledby="collection-heading">
+    <HomeSection v-if="collection?.recipes.length" aria-labelledby="collection-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="collection-heading" class="text-h2 font-bold">
           <NuxtLink :to="`/collections/${collection.slug}`" class="decoration-avocado decoration-[3px] underline-offset-[6px] hover:underline">{{ collection.title }}</NuxtLink>
@@ -100,7 +86,7 @@ useSeoMeta({
     </HomeSection>
 
     <!-- Video rail -->
-    <HomeSection v-if="videos?.length" :grain="grain.has('watch')" aria-labelledby="watch-heading">
+    <HomeSection v-if="videos?.length" aria-labelledby="watch-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="watch-heading" class="text-h2 font-bold">Watch</h2>
         <NuxtLink to="/videos" class="font-semibold text-avocado underline underline-offset-4">See all videos</NuxtLink>
@@ -113,7 +99,7 @@ useSeoMeta({
     </HomeSection>
 
     <!-- Our articles, when there are any -->
-    <HomeSection v-if="articles?.length" :grain="grain.has('reads')" aria-labelledby="reads-heading">
+    <HomeSection v-if="articles?.length" aria-labelledby="reads-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="reads-heading" class="text-h2 font-bold">From Keto Mag</h2>
         <NuxtLink to="/articles" class="font-semibold text-avocado underline underline-offset-4">See all articles</NuxtLink>
@@ -129,7 +115,7 @@ useSeoMeta({
     </HomeSection>
 
     <!-- More recipes -->
-    <HomeSection v-if="cover?.more.length" :grain="grain.has('more')" aria-labelledby="more-heading">
+    <HomeSection v-if="cover?.more.length" aria-labelledby="more-heading">
       <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="more-heading" class="text-h2 font-bold">More top-rated recipes</h2>
         <NuxtLink to="/recipes" class="font-semibold text-avocado underline underline-offset-4">See all recipes</NuxtLink>
