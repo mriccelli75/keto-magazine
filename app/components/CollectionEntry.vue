@@ -65,10 +65,11 @@ const rating = computed(() => {
       <a
         v-if="url"
         :href="url"
+        target="_blank"
         rel="noopener"
         class="mt-6 inline-flex items-center gap-2 bg-avocado px-5 py-3 text-ui font-bold text-salt hover:bg-iron"
       >
-        Get the recipe at {{ sourceName }}
+        Get the recipe at {{ sourceName }}<span class="sr-only"> (opens in a new tab)</span>
         <Icon name="heroicons:arrow-right-20-solid" class="size-5 shrink-0" />
       </a>
     </div>
