@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Save or unsave a recipe in this browser's saved list.
- * card: a square bookmark on the photo's corner (icon only, named after the recipe).
+ * card: a bare bookmark icon on the photo's corner, outline when unsaved and filled when saved (named after the recipe).
  * page: a labelled button for the recipe page.
  */
 const props = withDefaults(defineProps<{
@@ -18,13 +18,12 @@ const on = computed(() => saved.isSaved(props.recipeId))
   <button
     v-if="variant === 'card'"
     type="button"
-    class="grid size-11 place-items-center"
-    :class="on ? 'bg-avocado text-salt hover:bg-iron' : 'bg-salt text-iron hover:bg-stone'"
+    class="grid size-11 place-items-center text-salt drop-shadow-[0_1px_3px_rgb(30_35_33/0.7)] hover:scale-110 motion-reduce:hover:scale-100"
     :aria-label="`Save ${title}`"
     :aria-pressed="on"
     @click="saved.toggle(recipeId)"
   >
-    <Icon :name="on ? 'heroicons:bookmark-20-solid' : 'heroicons:bookmark'" class="size-6" />
+    <Icon :name="on ? 'heroicons:bookmark-20-solid' : 'heroicons:bookmark'" class="size-7" />
   </button>
 
   <button
