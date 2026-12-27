@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { parseVideoShow, VIDEO_PAGE_SIZE, VIDEO_SHOW_MAX } from '../app/utils/videos'
+import { DISHES } from '../app/utils/taxonomy'
+import { parseVideoFilters, parseVideoShow, VIDEO_PAGE_SIZE, VIDEO_SHOW_MAX, videoFilterChoices } from '../app/utils/videos'
 
 describe('parseVideoShow', () => {
   it('defaults to one page', () => {
@@ -22,5 +23,36 @@ describe('parseVideoShow', () => {
 
   it('caps the count', () => {
     expect(parseVideoShow('100000')).toBe(VIDEO_SHOW_MAX)
+  })
+})
+
+describe('parseVideoFilters', () => {
+  it('reads meal slugs, dishes and cuisines', () => {
+    expect(parseVideoFilters({ meal: 'desserts', dish: 'pizza', cuisine: 'mexican' }))
+      .toEqual({ meal: 'dessert', dish: 'pizza', cuisine: 'mexican' })
+  })
+
+  it('ignores anything invalid', () => {
+    expect(parseVideoFilters({ meal: 'dessert', dish: 'cake', cuisine: 'other' }))
+      .toEqual({ meal: null, dish: null, cuisine: null })
+    expect(parseVideoFilters({})).toEqual({ meal: null, dish: null, cuisine: null })
+  })
+})
+
+describe('videoFilterChoices', () => {
+  const facets = [
+    { facet: 'dish', value: 'bread', videos: 30 },
+    { facet: 'dish', value: 'pizza', videos: 11 },
+    { facet: 'dish', value: 'pasta', videos: 2 },
+    { facet: 'cuisine', value: 'pasta', videos: 50 },
+  ]
+
+  it('offers only choices with enough videos, in taxonomy order', () => {
+    expect(videoFilterChoices(facets, 'dish', DISHES, null).map(c => c.value)).toEqual(['pizza', 'bread'])
+  })
+
+  it('keeps the current choice even when it has few videos', () => {
+    expect(videoFilterChoices(facets, 'dish', DISHES, 'pasta').map(c => c.value)).toEqual(['pizza', 'pasta', 'bread'])
+    expect(videoFilterChoices(facets, 'dish', DISHES, 'salads').map(c => c.value)).toEqual(['pizza', 'salads', 'bread'])
   })
 })

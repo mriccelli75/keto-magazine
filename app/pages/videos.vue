@@ -1,17 +1,67 @@
 <script setup lang="ts">
 import type { VideoSort } from '~/composables/useVideos'
+import type { VideoFilters } from '~/utils/videos'
+import { CUISINES, DISHES, MEALS } from '~/utils/taxonomy'
 
 const route = useRoute()
 const router = useRouter()
 const sort = computed<VideoSort>(() => (route.query.sort === 'new' ? 'new' : 'top'))
+const filters = computed(() => parseVideoFilters(route.query))
 const show = computed(() => parseVideoShow(route.query.show))
-const { feed, videos, total, hasMore, loading, loadFailed, loadMore } = useVideoFeed(sort, show)
-const { error } = await feed
+const { feed, videos, total, hasMore, loading, loadFailed, loadMore } = useVideoFeed(sort, filters, show)
+const facets = useVideoFacets()
+const [{ error }] = await Promise.all([feed, facets])
 useFailOnError(error)
 
-const options = computed(() => [
-  { label: 'Most watched', to: { path: '/videos' }, active: sort.value === 'top' },
-  { label: 'Newest', to: { path: '/videos', query: { sort: 'new' } }, active: sort.value === 'new' },
+type Patch = { meal?: string | null, dish?: string | null, cuisine?: string | null, sort?: VideoSort }
+
+/** This page with one filter or the sort changed. Starts again from the first batch (no ?show=). */
+function link(patch: Patch) {
+  const f = filters.value
+  const next = {
+    meal: f.meal ? MEALS.find(m => m.value === f.meal)!.slug : null,
+    dish: f.dish,
+    cuisine: f.cuisine,
+    sort: sort.value,
+    ...patch,
+  }
+  const query: Record<string, string> = {}
+  if (next.meal) query.meal = next.meal
+  if (next.dish) query.dish = next.dish
+  if (next.cuisine) query.cuisine = next.cuisine
+  if (next.sort === 'new') query.sort = 'new'
+  return { path: '/videos', query }
+}
+
+/** One group of chips: "All", then each choice with enough videos. A group with no choices is left out. */
+function group<V extends string>(label: string, key: keyof VideoFilters, choices: { value: V, label: string }[], slug: (v: V) => string = v => v) {
+  if (!choices.length) return []
+  const current = filters.value[key]
+  return [{
+    label,
+    options: [
+      { label: 'All', to: link({ [key]: null }), active: current === null },
+      ...choices.map(c => ({ label: c.label, to: link({ [key]: slug(c.value) }), active: current === c.value })),
+    ],
+  }]
+}
+
+const groups = computed(() => {
+  const counts = facets.data.value ?? []
+  const f = filters.value
+  const meals = MEALS.map(m => ({ value: m.value, label: m.plural }))
+  return [
+    ...group('Meal', 'meal', videoFilterChoices(counts, 'meal', meals, f.meal), v => MEALS.find(m => m.value === v)!.slug),
+    ...group('Dish', 'dish', videoFilterChoices(counts, 'dish', DISHES, f.dish)),
+    ...group('Cuisine', 'cuisine', videoFilterChoices(counts, 'cuisine', CUISINES.filter(c => c.value !== 'other'), f.cuisine)),
+  ]
+})
+
+const filtered = computed(() => Object.values(filters.value).some(v => v !== null))
+const clearLink = computed(() => link({ meal: null, dish: null, cuisine: null }))
+const sorts = computed(() => [
+  { label: 'Most watched', to: link({ sort: 'top' }), active: sort.value === 'top' },
+  { label: 'Newest', to: link({ sort: 'new' }), active: sort.value === 'new' },
 ])
 
 const list = useTemplateRef<HTMLUListElement>('list')
@@ -41,9 +91,30 @@ useSeoMeta({
     <SiteBreadcrumbs :items="[{ label: 'Videos' }]" />
     <PageIntro title="Keto recipe videos" dek="Recipe videos from the keto cooks we trust. Press play to watch here; nothing plays on its own." />
 
-    <section aria-label="Sort videos" class="mt-10 border-y border-stone py-6">
-      <FilterGroup label="Sort by" :options="options" />
+    <section v-if="groups.length" aria-label="Filter videos" class="mt-10 space-y-4 border-y border-stone py-6">
+      <FilterGroup v-for="g in groups" :key="g.label" :label="g.label" :options="g.options" />
     </section>
+
+    <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3" :class="{ 'border-t border-stone pt-6': !groups.length }">
+      <p class="text-meta text-iron/70" aria-live="polite">
+        {{ total }} {{ total === 1 ? 'video' : 'videos' }}<template v-if="filtered">
+          <NuxtLink :to="clearLink" class="ml-4 font-semibold text-avocado underline underline-offset-4">Clear filters</NuxtLink>
+        </template>
+      </p>
+      <nav aria-label="Sort videos" class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-meta">
+        <span class="font-semibold text-iron/70">Sort by</span>
+        <NuxtLink
+          v-for="s in sorts"
+          :key="s.label"
+          :to="s.to"
+          :aria-current="s.active ? 'true' : undefined"
+          class="py-1 font-semibold decoration-2 underline-offset-4"
+          :class="s.active ? 'text-iron underline decoration-iron' : 'text-avocado hover:underline'"
+        >
+          {{ s.label }}
+        </NuxtLink>
+      </nav>
+    </div>
 
     <template v-if="videos.length">
       <ul ref="list" class="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,6 +142,11 @@ useSeoMeta({
       <!-- Only once there's more than one batch to scroll through. -->
       <BackToTop v-if="videos.length > VIDEO_PAGE_SIZE" />
     </template>
+    <div v-else-if="filtered" class="mt-10 max-w-prose border-l-4 border-yolk py-2 pl-5">
+      <p class="font-display text-h3 font-bold">No videos match these filters</p>
+      <p class="mt-2">Remove a filter to see more videos.</p>
+      <NuxtLink :to="clearLink" class="mt-4 inline-block font-semibold text-avocado underline underline-offset-4">Clear filters</NuxtLink>
+    </div>
     <p v-else class="mt-10 text-iron/70">No videos yet. New ones are added every morning.</p>
   </div>
 </template>

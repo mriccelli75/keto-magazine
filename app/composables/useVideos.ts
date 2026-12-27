@@ -1,4 +1,5 @@
 import type { Database, Tables } from '~~/types/database.types'
+import type { VideoFacet, VideoFilters } from '~/utils/videos'
 
 export type VideoCardData = Pick<
   Tables<'videos'>,
@@ -34,19 +35,22 @@ export function useVideos(options: { sort?: MaybeRefOrGetter<VideoSort>, limit?:
 
 /**
  * The /videos grid. Renders `show` videos on arrival (from ?show=, so coming back keeps the
- * reader's place), and `loadMore` appends the next page in the browser. Changing the sort
- * starts again from the top.
+ * reader's place), and `loadMore` appends the next page in the browser. Changing the sort or
+ * a filter starts again from the top.
  */
-export function useVideoFeed(sort: MaybeRefOrGetter<VideoSort>, show: MaybeRefOrGetter<number>) {
+export function useVideoFeed(sort: MaybeRefOrGetter<VideoSort>, filters: MaybeRefOrGetter<VideoFilters>, show: MaybeRefOrGetter<number>) {
   const client = useSupabaseClient<Database>()
   const loading = ref(false)
   const loadFailed = ref(false)
 
   async function fetchRange(from: number, count: number) {
     const s = toValue(sort)
-    const { data, error, count: total } = await client
-      .from('videos')
-      .select(VIDEO_FIELDS, { count: 'exact' })
+    const f = toValue(filters)
+    let query = client.from('videos').select(VIDEO_FIELDS, { count: 'exact' })
+    if (f.meal) query = query.contains('meal_types', [f.meal])
+    if (f.dish) query = query.contains('dishes', [f.dish])
+    if (f.cuisine) query = query.eq('cuisine', f.cuisine)
+    const { data, error, count: total } = await query
       .order(s === 'new' ? 'published_at' : 'score', { ascending: false, nullsFirst: false })
       .order('id') // stable tiebreak so pages never overlap or skip
       .range(from, from + count - 1)
@@ -57,13 +61,15 @@ export function useVideoFeed(sort: MaybeRefOrGetter<VideoSort>, show: MaybeRefOr
     return { videos: data satisfies VideoCardData[], total: total ?? 0 }
   }
 
-  // Keyed on the sort only: `show` is read when the page arrives, and the URL then follows
-  // loadMore without refetching what is already on screen.
-  const feed = useAsyncData(() => `videos:feed:${toValue(sort)}`, () => fetchRange(0, toValue(show)), {
-    watch: [() => toValue(sort)],
-  })
+  // Keyed on the sort and filters only: `show` is read when the page arrives, and the URL then
+  // follows loadMore without refetching what is already on screen.
+  const key = () => {
+    const f = toValue(filters)
+    return `videos:feed:${toValue(sort)}:${f.meal ?? ''}:${f.dish ?? ''}:${f.cuisine ?? ''}`
+  }
+  const feed = useAsyncData(key, () => fetchRange(0, toValue(show)))
 
-  watch(() => toValue(sort), () => {
+  watch(key, () => {
     loadFailed.value = false
   })
 
@@ -94,4 +100,18 @@ export function useVideoFeed(sort: MaybeRefOrGetter<VideoSort>, show: MaybeRefOr
   }
 
   return { feed, videos, total, hasMore, loading, loadFailed, loadMore }
+}
+
+/** How many visible videos each meal, dish and cuisine has, for the /videos filters. */
+export function useVideoFacets() {
+  const client = useSupabaseClient<Database>()
+  return useAsyncData('videos:facets', async () => {
+    const { data, error } = await client.rpc('video_facets')
+    // The filters are a nicety: without counts the page still lists every video.
+    if (error) {
+      console.error('[videos:facets]', error.message)
+      return [] as VideoFacet[]
+    }
+    return data satisfies VideoFacet[]
+  })
 }
