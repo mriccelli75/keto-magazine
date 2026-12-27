@@ -1,6 +1,7 @@
 /**
  * Meal type and cuisine for a recipe or video, from the site's own category fields where it has
- * them and from keywords in the title otherwise (PLAN.md §6.1 step 3).
+ * them and from keywords in the title otherwise (PLAN.md §6.1 step 3). A savoury dish with no
+ * meal keyword counts as dinner; breads, sauces and drinks get no meal at all.
  *
  * Takeout cuisines (Chinese, Italian, Mexican) are matched on the title first: sites often tag a
  * taco bowl as "American", and these three drive the cover and the Takeout column.
@@ -51,10 +52,14 @@ const MEAL_FIELD: [RegExp, MealType][] = [
 
 const MEAL_TITLE: [MealType, RegExp][] = [
   ['dessert', words('cookies?|cakes?|cupcakes?|brownies?|blondies?|cheesecakes?|mousse|ice cream|fudge|pies?|tiramisu|desserts?|truffles?|pudding|custard|panna cotta|cobbler|crumble|frosting|caramel|chocolate bark|candy|candies|macaroons?|donuts?|doughnuts?|churros?|cannoli|fat bombs?')],
-  ['breakfast', words('breakfast|pancakes?|waffles?|omelett?es?|frittatas?|egg muffins?|egg cups?|granola|porridge|oatmeal|smoothies?|chaffles?|crepes?|french toast|shakshuka|bagels?|scrambled|hash browns?|quiche|eggs benedict')],
+  ['breakfast', words('breakfast|pancakes?|waffles?|omelett?es?|frittatas?|egg muffins?|egg cups?|granola|porridge|oatmeal|smoothies?|chaffles?|crepes?|french toast|shakshuka|bagels?|scrambled|hash browns?|quiche|eggs benedict|muffins?|cinnamon rolls?')],
   ['snack', words('snacks?|chips|crackers|crisps|dips?|bites|jerky|popcorn|nuts|deviled eggs|poppers|pretzels?|appeti[sz]ers?|wings|guacamole|salsa|hummus|pickles')],
   ['lunch', words('salads?|soups?|wraps?|sandwich(?:es)?|lettuce wraps|chowder|bisque|stews?|bowls?|tacos?|burgers?')],
 ]
+
+// Breads, sauces and drinks you make to use in something else: no meal of their own. Checked
+// after MEAL_TITLE, so "breakfast rolls" stays breakfast; "egg rolls" are a dish, not bread.
+const NO_MEAL = words('breads?|loaf|loaves|buns?|(?<!egg )rolls?|tortillas?|naan|focaccia|biscuits?|flour|sauces?|dressings?|seasonings?|spice blends?|syrups?|milk|creamer|coffee|lattes?|mayo|mayonnaise|ketchup|condiments?|gravy|jams?')
 
 export function classifyMeals(categoryFields: string[], title: string): MealType[] {
   const fromFields = new Set<MealType>()
@@ -66,6 +71,7 @@ export function classifyMeals(categoryFields: string[], title: string): MealType
   for (const [meal, re] of MEAL_TITLE) {
     if (re.test(title)) return meal === 'lunch' ? ['lunch', 'dinner'] : [meal]
   }
+  if (NO_MEAL.test(title)) return []
   return ['dinner']
 }
 

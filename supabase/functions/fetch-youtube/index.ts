@@ -10,7 +10,8 @@
  * About 1,420 of the 10,000 daily quota units. Videos from our own channels need to look like
  * recipes (KetoConnect also posts vlogs). Search results from other channels must also say
  * "keto" in the title and have 20,000+ views. Shorts and videos under three minutes are left out.
- * Existing rows only get their numbers refreshed; their meal type, cuisine and hidden flag stay.
+ * Existing rows get fresh numbers and title, and their meal type and cuisine are worked out again
+ * from that title so classifier changes reach old videos too. Their hidden flag stays.
  */
 import { classifyCuisine, classifyMeals, isRecipeVideo } from '../_shared/classify.ts'
 import { createYouTube, type VideoInfo } from '../_shared/youtube.ts'
@@ -93,6 +94,8 @@ Deno.serve(async (req) => {
         youtube_id: v.youtubeId,
         title: v.title,
         thumbnail_url: v.thumbnailUrl,
+        meal_types: classifyMeals([], v.title),
+        cuisine: classifyCuisine([], v.title),
         view_count: v.viewCount,
         like_count: v.likeCount,
         fetched_at: now,

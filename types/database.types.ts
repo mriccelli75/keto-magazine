@@ -175,14 +175,14 @@ isOneToOne: false
                   ]
                 },"videos": {
                   Row: {
-                    "channel_title": string | null,"cuisine": Database["public"]['Enums']["cuisine"],"fetched_at": string,"hidden": boolean,"id": string,"like_count": number | null,"meal_types": (Database["public"]['Enums']["meal_type"])[],"published_at": string | null,"score": number | null,"search": unknown,"source_id": string | null,"thumbnail_url": string | null,"title": string,"view_count": number | null,"youtube_id": string
+                    "channel_title": string | null,"cuisine": Database["public"]['Enums']["cuisine"],"dishes": (Database["public"]['Enums']["dish"])[],"fetched_at": string,"hidden": boolean,"id": string,"like_count": number | null,"meal_types": (Database["public"]['Enums']["meal_type"])[],"proteins": (Database["public"]['Enums']["protein"])[],"published_at": string | null,"score": number | null,"search": unknown,"source_id": string | null,"thumbnail_url": string | null,"title": string,"view_count": number | null,"youtube_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"published_at"?: string | null,"score"?: number | null,"search"?: never,"source_id"?: string | null,"thumbnail_url"?: string | null,"title": string,"view_count"?: number | null,"youtube_id": string
+                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"dishes"?: never,"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"proteins"?: never,"published_at"?: string | null,"score"?: number | null,"search"?: never,"source_id"?: string | null,"thumbnail_url"?: string | null,"title": string,"view_count"?: number | null,"youtube_id": string
                   }
                   Update: {
-                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"published_at"?: string | null,"score"?: number | null,"search"?: never,"source_id"?: string | null,"thumbnail_url"?: string | null,"title"?: string,"view_count"?: number | null,"youtube_id"?: string
+                    "channel_title"?: string | null,"cuisine"?: Database["public"]['Enums']["cuisine"],"dishes"?: never,"fetched_at"?: string,"hidden"?: boolean,"id"?: string,"like_count"?: number | null,"meal_types"?: (Database["public"]['Enums']["meal_type"])[],"proteins"?: never,"published_at"?: string | null,"score"?: number | null,"search"?: never,"source_id"?: string | null,"thumbnail_url"?: string | null,"title"?: string,"view_count"?: number | null,"youtube_id"?: string
                   }
                   Relationships: [
                     {
@@ -270,6 +270,11 @@ isOneToOne: false
                            },
 "title_proteins":
 { Args: { "title": string }; Returns: (Database["public"]['Enums']["protein"])[]
+                           },
+"video_facets":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "facet": string,"value": string,"videos": number
+            }[]
                            },
 "video_search_doc":
 { Args: { "channel_title": string,"cuisine": Database["public"]['Enums']["cuisine"],"title": string }; Returns: unknown

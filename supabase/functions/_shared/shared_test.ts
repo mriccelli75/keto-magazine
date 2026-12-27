@@ -85,6 +85,14 @@ Deno.test('meals: category fields first, then title keywords', () => {
   assertEquals(classifyMeals([], 'Fluffy Keto Pancakes'), ['breakfast'])
   assertEquals(classifyMeals([], 'Egg Roll in a Bowl'), ['lunch', 'dinner'])
   assertEquals(classifyMeals([], 'Garlic Butter Steak'), ['dinner'])
+  assertEquals(classifyMeals([], 'Keto 5 Minute LOAF Bread!!!'), [])
+  assertEquals(classifyMeals([], 'These High Protein Keto Sauces Are a GAME-CHANGER!'), [])
+  assertEquals(classifyMeals([], 'Keto Milk Recipe: Rich, Creamy & Perfect for Coffee'), [])
+  assertEquals(classifyMeals([], 'Crispy Keto Egg Rolls'), ['dinner'])
+  assertEquals(classifyMeals([], 'Keto Breakfast Rolls'), ['breakfast'])
+  assertEquals(classifyMeals([], 'Chocolate Muffins'), ['breakfast'])
+  assertEquals(classifyMeals([], 'Ooey-gooey Keto Cinnamon Rolls!'), ['breakfast'])
+  assertEquals(classifyMeals([], 'ZERO CARB CRUST PIZZA'), ['dinner'])
 })
 
 Deno.test('isRecipeVideo keeps dishes and drops vlogs', () => {

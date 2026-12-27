@@ -3,6 +3,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 // Keep in step with RECIPE_QUERY_KEYS in app/utils/taxonomy.ts.
 const recipeQuery = ['cuisine', 'dish', 'protein', 'carbs', 'time', 'sort', 'page'] as const
+// Keep in step with VIDEO_QUERY_KEYS in app/utils/videos.ts.
+const videoQuery = ['meal', 'dish', 'cuisine', 'sort', 'show'] as const
 
 export default defineNuxtConfig({
   modules: ['@nuxtjs/supabase', '@nuxt/image', '@nuxt/fonts', '@vueuse/nuxt/module', '@nuxt/icon/module'],
@@ -38,7 +40,7 @@ export default defineNuxtConfig({
     '/recipes/**': { isr: { expiration: 3600, allowQuery: [...recipeQuery] } },
     '/cuisine/**': { isr: { expiration: 3600, allowQuery: [...recipeQuery] } },
     '/takeout': { isr: 3600 },
-    '/videos': { isr: { expiration: 3600, allowQuery: ['sort', 'show'] } },
+    '/videos': { isr: { expiration: 3600, allowQuery: [...videoQuery] } },
     '/articles': { isr: 3600 },
     '/collections': { isr: 3600 },
     '/collections/**': { isr: 3600 },
