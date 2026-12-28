@@ -1,10 +1,18 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { randomBytes } from 'node:crypto'
 import tailwindcss from '@tailwindcss/vite'
 
 // Keep in step with RECIPE_QUERY_KEYS in app/utils/taxonomy.ts.
 const recipeQuery = ['cuisine', 'dish', 'protein', 'carbs', 'time', 'sort', 'page'] as const
 // Keep in step with VIDEO_QUERY_KEYS in app/utils/videos.ts.
 const videoQuery = ['meal', 'dish', 'cuisine', 'sort', 'show'] as const
+
+// Lets the admin refresh cached pages the moment an article is published (server/utils/revalidate.ts).
+// A fresh secret for each build, written both into Vercel's ISR config and into private runtime
+// config, so the two always match and nothing needs setting in Vercel. Kept in process.env so the
+// config loading twice in one build still yields one token.
+process.env.ISR_BYPASS_TOKEN ||= randomBytes(32).toString('hex')
+const isrBypassToken = process.env.ISR_BYPASS_TOKEN
 
 export default defineNuxtConfig({
   modules: ['@nuxtjs/supabase', '@nuxt/image', '@nuxt/fonts', '@vueuse/nuxt/module', '@nuxt/icon/module'],
@@ -62,7 +70,12 @@ export default defineNuxtConfig({
     '/login': { ssr: false },
     '/confirm': { ssr: false },
   },
+  nitro: {
+    vercel: { config: { bypassToken: isrBypassToken } },
+  },
   runtimeConfig: {
+    // Server-only. Must match nitro.vercel.config.bypassToken above; never set it by hand.
+    isrBypassToken,
     // Server-only. USDA FoodData Central key, set with NUXT_FDC_API_KEY. Empty falls back to DEMO_KEY.
     fdcApiKey: '',
     public: {
