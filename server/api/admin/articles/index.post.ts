@@ -1,4 +1,6 @@
-// Create an article (a draft, or published straight away).
+import { articlePagesToRefresh } from '#shared/utils/revalidate'
+
+// Create an article (a draft, or published straight away). Publishing refreshes the cached pages.
 export default defineEventHandler(async (event) => {
   const { db, userId } = await requireAdmin(event)
   const input = await readArticle(event)
@@ -8,6 +10,7 @@ export default defineEventHandler(async (event) => {
     .select(ARTICLE_ADMIN_FIELDS)
     .single()
   if (error) dbFail('create article', error)
+  await revalidatePages(event, articlePagesToRefresh(null, data))
   setResponseStatus(event, 201)
   return data
 })
